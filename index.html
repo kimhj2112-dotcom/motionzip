@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotionZip · AI 모션그래픽 수집함</title>
+<style>
+  :root{--bg:#0f1115;--panel:#181b22;--line:#2a2f3a;--txt:#e8eaf0;--dim:#8b93a5;--meta:#3b82f6;--gem:#a855f7;--ok:#22c55e;--warn:#f59e0b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif}
+  header{display:flex;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+  header h1{font-size:20px;margin:0;letter-spacing:-.5px}
+  header h1 b{color:var(--gem)}
+  nav{display:flex;gap:4px}
+  nav button{background:none;border:0;color:var(--dim);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+  nav button.on{background:var(--panel);color:var(--txt)}
+  .sp{flex:1}
+  main{padding:20px 24px;max-width:1400px;margin:auto}
+  .tab{display:none}.tab.on{display:block}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+  input,select{background:var(--panel);border:1px solid var(--line);color:var(--txt);padding:9px 12px;border-radius:8px;font-size:14px}
+  input[type=url]{flex:1;min-width:260px}
+  .btn{background:var(--panel);border:1px solid var(--line);color:var(--txt);padding:9px 14px;border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+  .btn:hover{border-color:var(--dim)}
+  .btn.pri{background:var(--gem);border-color:var(--gem)}
+  .btn.meta{background:var(--meta);border-color:var(--meta)}
+  .btn.gem{background:var(--gem);border-color:var(--gem)}
+  .btn.sm{padding:5px 9px;font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .12s,border-color .12s}
+  .card:hover{transform:translateY(-2px);border-color:var(--dim)}
+  .thumb{aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px;position:relative}
+  .thumb video{width:100%;height:100%;object-fit:cover}
+  .badge{position:absolute;top:8px;left:8px;font-size:11px;padding:2px 8px;border-radius:99px;background:#0009}
+  .badge.meta{background:var(--meta)}.badge.gemini{background:var(--gem)}
+  .info{padding:10px 12px}
+  .info .t{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .info .m{color:var(--dim);font-size:12px;margin-top:4px;display:flex;gap:8px;align-items:center}
+  .tag-local{color:var(--ok)}.tag-link{color:var(--warn)}
+  .empty{color:var(--dim);text-align:center;padding:60px 0;line-height:1.8}
+  /* prompts */
+  .sites{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .site{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .site h3{margin:0 0 6px;font-size:15px}.site p{margin:0 0 10px;color:var(--dim);font-size:13px}
+  .cat{margin:22px 0 10px;font-size:15px;color:var(--dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+  td.t{width:160px;font-weight:600}
+  td.p{color:#c9cede;font-family:Consolas,monospace;font-size:12px;line-height:1.5}
+  td.a{width:240px;text-align:right;white-space:nowrap}
+  .rec{font-size:11px;color:var(--dim);display:block;margin-top:4px;font-weight:400}
+  /* modal */
+  .modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:20;padding:30px}
+  .modal.on{display:flex}
+  .box{background:var(--panel);border-radius:14px;max-width:1100px;width:100%;overflow:hidden}
+  .box video{width:100%;max-height:72vh;background:#000;display:block}
+  .box .foot{padding:12px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .box .foot .t{font-weight:600;flex:1}
+  .box .pr{padding:0 16px 14px;color:var(--dim);font-size:12px;font-family:Consolas,monospace}
+  #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222a;backdrop-filter:blur(6px);border:1px solid var(--line);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:30}
+  #toast.on{opacity:1}
+  .dl-row{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .dl-row .n{flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dl-row .s{color:var(--dim);font-size:12px;width:110px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Motion<b>Zip</b></h1>
+  <nav>
+    <button data-tab="lib" class="on">📁 내 영상 목록</button>
+    <button data-tab="prompts">✨ 무료 생성 목록 (Meta AI · Gemini)</button>
+    <button data-tab="dl">⬇ 다운로드 폴더에서 가져오기</button>
+  </nav>
+  <div class="sp"></div>
+  <button class="btn sm" onclick="reveal()">저장 폴더 열기</button>
+</header>
+
+<main>
+  <!-- 라이브러리 -->
+  <section class="tab on" id="tab-lib">
+    <div id="today" style="display:none;background:linear-gradient(90deg,#3b1d6e,#1e3a8a);border-radius:12px;padding:14px 16px;margin-bottom:16px"></div>
+    <div class="bar">
+      <input type="url" id="url" placeholder="영상 주소 붙여넣기 (직접 .mp4 주소면 자동 다운로드, 아니면 링크로 저장)">
+      <input id="utitle" placeholder="제목 (선택)" style="width:180px">
+      <select id="usrc"><option value="meta">Meta AI</option><option value="gemini">Gemini</option><option value="other">기타</option></select>
+      <button class="btn pri" onclick="addUrl()">추가 / 다운로드</button>
+    </div>
+    <div class="bar">
+      <input id="q" placeholder="검색" oninput="renderLib()" style="width:220px">
+      <select id="fsrc" onchange="renderLib()"><option value="">전체</option><option value="meta">Meta AI</option><option value="gemini">Gemini</option><option value="other">기타</option></select>
+      <span id="count" style="color:var(--dim);font-size:13px"></span>
+    </div>
+    <div class="grid" id="lib"></div>
+  </section>
+
+  <!-- 프롬프트 -->
+  <section class="tab" id="tab-prompts">
+    <div class="sites" id="sites"></div>
+    <p style="color:var(--dim);font-size:13px;margin:0">버튼을 누르면 <b>프롬프트가 클립보드에 복사</b>되고 해당 사이트가 열립니다. 붙여넣기(Ctrl+V)로 생성 → 다운로드 후 <b>‘다운로드 폴더에서 가져오기’</b> 탭에서 목록에 추가하세요.</p>
+    <div id="plist"></div>
+  </section>
+
+  <!-- 다운로드 폴더 -->
+  <section class="tab" id="tab-dl">
+    <div class="bar">
+      <span style="color:var(--dim);font-size:13px">최근 7일간 <b>다운로드</b> 폴더에 받은 영상입니다. ‘가져오기’ 하면 motionzip/videos 폴더로 복사되고 목록에 추가됩니다.</span>
+      <div class="sp"></div><button class="btn sm" onclick="loadDl()">새로고침</button>
+    </div>
+    <div id="dllist"></div>
+  </section>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="box">
+    <video id="player" controls autoplay loop></video>
+    <div class="foot">
+      <span class="t" id="mtitle"></span>
+      <button class="btn sm" id="mreveal">폴더에서 보기</button>
+      <a class="btn sm" id="mdown" download>파일 저장</a>
+      <button class="btn sm" id="mdel">목록에서 삭제</button>
+      <button class="btn sm" onclick="closeModal()">닫기 (Esc)</button>
+    </div>
+    <div class="pr" id="mprompt"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SRC = {meta:'Meta AI', gemini:'Gemini', other:'기타'};
+let LIB = [], PROMPTS = null;
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)}
+async function api(path, body){
+  const r = await fetch(path, body ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : {});
+  return r.json();
+}
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='tab-'+b.dataset.tab));
+  if(b.dataset.tab==='dl') loadDl();
+  if(b.dataset.tab==='lib') loadLib();
+});
+
+/* ---------- 라이브러리 ---------- */
+async function loadLib(){ LIB = await api('/api/library'); renderLib(); }
+function renderLib(){
+  const q = $('#q').value.toLowerCase(), f = $('#fsrc').value;
+  const items = LIB.filter(i => (!f || i.source===f) && (!q || (i.title+' '+(i.prompt||'')).toLowerCase().includes(q))).reverse();
+  $('#count').textContent = `${items.length}개 (로컬 ${items.filter(i=>i.file).length} · 링크 ${items.filter(i=>!i.file).length})`;
+  if(!items.length){ $('#lib').innerHTML = `<div class="empty" style="grid-column:1/-1">아직 영상이 없습니다.<br>‘무료 생성 목록’에서 Meta AI / Gemini로 영상을 만들고 내려받은 뒤<br>‘다운로드 폴더에서 가져오기’를 누르거나, 위 입력창에 영상 주소를 붙여넣으세요.</div>`; return; }
+  $('#lib').innerHTML = items.map(i => `
+    <div class="card" onclick="openItem('${i.id}')" ${i.file?`onmouseenter="this.querySelector('video')?.play()" onmouseleave="this.querySelector('video')?.pause()"`:''}>
+      <div class="thumb">
+        ${i.file && !i.missing ? `<video src="/videos/${encodeURIComponent(i.file)}#t=0.5" muted loop preload="metadata"></video>` : (i.missing ? '⚠ 파일 없음' : '🔗 외부 링크')}
+        <span class="badge ${i.source}">${SRC[i.source]||i.source}</span>
+      </div>
+      <div class="info"><div class="t" title="${esc(i.title)}">${esc(i.title)}</div>
+        <div class="m">${i.file?'<span class="tag-local">● 다운로드됨</span>':'<span class="tag-link">● 링크</span>'}<span>${esc(i.added)}</span></div>
+      </div>
+    </div>`).join('');
+}
+function openItem(id){
+  const i = LIB.find(x=>x.id===id); if(!i) return;
+  if(!i.file || i.missing){ if(i.url) window.open(i.url,'_blank'); else toast('파일이 없습니다'); return; }
+  const src = '/videos/'+encodeURIComponent(i.file);
+  $('#player').src = src; $('#mdown').href = src; $('#mdown').download = i.file;
+  $('#mtitle').textContent = i.title; $('#mprompt').textContent = i.prompt ? 'Prompt: '+i.prompt : '';
+  $('#mreveal').onclick = () => reveal(i.id);
+  $('#mdel').onclick = async () => {
+    if(!confirm('목록에서 삭제할까요?')) return;
+    const rm = confirm('videos 폴더의 영상 파일도 함께 지울까요?\n(취소 = 목록에서만 제거)');
+    await api('/api/delete',{id:i.id, removeFile:rm}); closeModal(); loadLib();
+  };
+  $('#modal').classList.add('on');
+}
+function closeModal(){ $('#modal').classList.remove('on'); $('#player').pause(); $('#player').removeAttribute('src'); }
+document.addEventListener('keydown', e => e.key==='Escape' && closeModal());
+async function addUrl(){
+  const url = $('#url').value.trim(); if(!url) return toast('주소를 입력하세요');
+  toast('확인 중… (영상 파일이면 다운로드합니다)');
+  const r = await api('/api/add',{url, title:$('#utitle').value, source:$('#usrc').value});
+  if(!r.ok) return toast('실패: '+r.error);
+  toast(r.downloaded ? '✅ 다운로드 완료' : r.note);
+  $('#url').value=''; $('#utitle').value=''; loadLib();
+}
+function reveal(id){ api('/api/reveal',{id}); }
+
+/* ---------- 프롬프트 ---------- */
+async function loadPrompts(){
+  PROMPTS = await api('/api/prompts');
+  $('#sites').innerHTML = PROMPTS.sites.map(s=>`<div class="site"><h3>${esc(s.name)}</h3><p>${esc(s.note)}</p><a class="btn ${s.id==='meta'?'meta':'gem'}" href="${s.url}" target="_blank">${esc(s.name)} 열기</a></div>`).join('');
+  const cats = [...new Set(PROMPTS.prompts.map(p=>p.cat))];
+  const rec = {both:'추천: 둘 다', meta:'추천: Meta AI', gemini:'추천: Gemini'};
+  $('#plist').innerHTML = cats.map(c=>`<h3 class="cat">${esc(c)}</h3><table>${
+    PROMPTS.prompts.map((p,idx)=>[p,idx]).filter(([p])=>p.cat===c).map(([p,idx])=>`
+      <tr><td class="t">${esc(p.title)}<span class="rec">${rec[p.tool]||''}</span></td>
+      <td class="p">${esc(p.prompt)}</td>
+      <td class="a"><button class="btn sm meta" onclick="gen(${idx},'meta')">Meta AI로 생성</button>
+        <button class="btn sm gem" onclick="gen(${idx},'gemini')">Gemini로 생성</button></td></tr>`).join('')
+  }</table>`).join('');
+}
+async function gen(idx, site){
+  const p = PROMPTS.prompts[idx], s = PROMPTS.sites.find(x=>x.id===site);
+  const text = site==='gemini' ? 'Create a video: '+p.prompt : p.prompt;
+  try { await navigator.clipboard.writeText(text); toast('📋 프롬프트 복사됨 → '+s.name+'에 붙여넣기 하세요'); } catch { prompt('복사해서 사용하세요', text); }
+  localStorage.setItem('lastPrompt', JSON.stringify({title:p.title, prompt:p.prompt, source:site}));
+  window.open(s.url, '_blank');
+}
+
+/* ---------- 다운로드 폴더 ---------- */
+async function loadDl(){
+  const list = await api('/api/downloads');
+  const last = JSON.parse(localStorage.getItem('lastPrompt')||'null');
+  if(!list.length){ $('#dllist').innerHTML = '<div class="empty">최근 7일간 다운로드 폴더에 받은 영상이 없습니다.</div>'; return; }
+  $('#dllist').innerHTML = list.map((f,k)=>`
+    <div class="dl-row">
+      <span class="n" title="${esc(f.name)}">🎬 ${esc(f.name)}</span>
+      <span class="s">${(f.size/1048576).toFixed(1)}MB · ${f.mtime}</span>
+      <input id="dt${k}" placeholder="제목" value="${esc(last && !f.imported ? last.title : f.name.replace(/\.[^.]+$/,''))}" style="width:180px">
+      <select id="ds${k}">${Object.entries(SRC).map(([v,n])=>`<option value="${v}" ${(f.guess!=='other'?f.guess:(last?.source||'other'))===v?'selected':''}>${n}</option>`).join('')}</select>
+      ${f.imported ? '<span style="color:var(--ok);font-size:12px;width:80px">가져옴 ✓</span>' : `<button class="btn sm pri" onclick="importDl(${k})">가져오기</button>`}
+    </div>`).join('');
+  window._dl = list;
+}
+async function importDl(k){
+  const f = window._dl[k], last = JSON.parse(localStorage.getItem('lastPrompt')||'null');
+  const title = $('#dt'+k).value;
+  const r = await api('/api/import',{name:f.name, title, source:$('#ds'+k).value, prompt: last && last.title===title ? last.prompt : ''});
+  toast(r.ok ? '✅ 목록에 추가됨' : '실패: '+r.error); loadDl();
+}
+
+/* ---------- 오늘의 수집 지시 (예약 실행) ---------- */
+async function loadToday(){
+  const t = await api('/api/today'); if(!t || !PROMPTS) return;
+  const done = JSON.parse(localStorage.getItem('todayDone')||'{}')[t.date] || [];
+  $('#today').style.display = 'block';
+  $('#today').innerHTML = `<div style="display:flex;align-items:center;margin-bottom:8px"><b>📌 오늘의 수집 지시</b>
+      <span style="color:#c7cbe0;font-size:12px;margin-left:10px">${esc(t.date)} · 생성 → 다운로드 → ‘다운로드 폴더에서 가져오기’</span>
+      <div class="sp"></div><button class="btn sm" onclick="$('#today').style.display='none'">숨기기</button></div>` +
+    t.idx.map(i => { const p = PROMPTS.prompts[i]; if(!p) return ''; const ok = done.includes(i); return `
+      <div style="display:flex;gap:8px;align-items:center;padding:6px 0;${ok?'opacity:.5':''}">
+        <input type="checkbox" ${ok?'checked':''} onchange="markDone('${t.date}',${i},this.checked)">
+        <span style="width:90px;font-size:12px;color:#c7cbe0">${esc(p.cat)}</span>
+        <b style="flex:1;font-size:14px">${esc(p.title)}</b>
+        <button class="btn sm meta" onclick="gen(${i},'meta')">Meta AI로 생성</button>
+        <button class="btn sm gem" onclick="gen(${i},'gemini')">Gemini로 생성</button></div>`; }).join('');
+}
+function markDone(date, i, on){
+  const all = JSON.parse(localStorage.getItem('todayDone')||'{}'); const s = new Set(all[date]||[]);
+  on ? s.add(i) : s.delete(i); all[date] = [...s]; localStorage.setItem('todayDone', JSON.stringify(all)); loadToday();
+}
+
+loadLib(); loadPrompts().then(loadToday);
+</script>
+</body>
+</html>

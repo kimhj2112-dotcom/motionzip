@@ -1,0 +1,12 @@
+# 컴퓨터마다 따로 생기는 것 — GitHub에 올리지 않는다
+videos/
+data/library.json
+data/schedule_log.json
+data/today.json
+
+# 윈도우·리눅스 각자 만드는 것
+.venv/
+venv/
+node_modules/
+__pycache__/
+.env
