@@ -194,6 +194,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(sync_folder())
         if p == "/api/prompts":
             return self.send_json(json.loads(PROMPT_FILE.read_text(encoding="utf-8")))
+        m = re.fullmatch(r"/p/([A-Za-z0-9_-]{1,20})/?", p)
+        if m:  # 프롬프트 공유용 짧은 주소 → 그 프롬프트가 펼쳐진 화면으로
+            self.send_response(302)
+            self.send_header("Location", f"/#p={m.group(1)}")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         if p == "/api/today":
             f = DATA_DIR / "today.json"
             return self.send_json(json.loads(f.read_text(encoding="utf-8")) if f.exists() else None)

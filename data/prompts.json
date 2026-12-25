@@ -4,34 +4,34 @@
     {"id": "gemini", "name": "Gemini (Veo)", "url": "https://gemini.google.com/app", "note": "입력창 '동영상' 도구 선택 후 프롬프트 입력 → 결과의 다운로드 버튼. 무료 생성 횟수는 계정·요금제에 따라 다름"}
   ],
   "prompts": [
-    {"cat": "배경 루프", "title": "그라데이션 블롭 루프", "tool": "both", "prompt": "Seamless looping abstract background, soft glowing gradient blobs in purple, blue and pink slowly morphing and drifting, smooth motion graphics, minimal, 4K, no text"},
-    {"cat": "배경 루프", "title": "네온 그리드 터널", "tool": "both", "prompt": "Retro synthwave neon grid tunnel, camera flying forward endlessly, magenta and cyan lines, dark background, seamless loop, motion graphics style, no text"},
-    {"cat": "배경 루프", "title": "보케 라이트", "tool": "both", "prompt": "Golden bokeh light particles floating slowly on a dark background, shallow depth of field, elegant, seamless loop, no text"},
-    {"cat": "배경 루프", "title": "잉크 확산", "tool": "gemini", "prompt": "Macro shot of colorful ink drops blooming and swirling in clear water, slow motion, white background, cinematic lighting"},
-    {"cat": "배경 루프", "title": "기하학 패턴", "tool": "both", "prompt": "Flat 2D motion graphics, colorful geometric shapes (circles, triangles, squares) rotating and bouncing in a rhythmic pattern, pastel palette, clean vector style, loop"},
-    {"cat": "배경 루프", "title": "오로라 하늘", "tool": "gemini", "prompt": "Green and violet aurora borealis waving across a starry night sky, time-lapse, calm, wide shot, no people"},
+    {"id": "p01", "cat": "배경 루프", "title": "그라데이션 블롭 루프", "tool": "both", "prompt": "Seamless looping abstract background, soft glowing gradient blobs in purple, blue and pink slowly morphing and drifting, smooth motion graphics, minimal, 4K, no text"},
+    {"id": "p02", "cat": "배경 루프", "title": "네온 그리드 터널", "tool": "both", "prompt": "Retro synthwave neon grid tunnel, camera flying forward endlessly, magenta and cyan lines, dark background, seamless loop, motion graphics style, no text"},
+    {"id": "p03", "cat": "배경 루프", "title": "보케 라이트", "tool": "both", "prompt": "Golden bokeh light particles floating slowly on a dark background, shallow depth of field, elegant, seamless loop, no text"},
+    {"id": "p04", "cat": "배경 루프", "title": "잉크 확산", "tool": "gemini", "prompt": "Macro shot of colorful ink drops blooming and swirling in clear water, slow motion, white background, cinematic lighting"},
+    {"id": "p05", "cat": "배경 루프", "title": "기하학 패턴", "tool": "both", "prompt": "Flat 2D motion graphics, colorful geometric shapes (circles, triangles, squares) rotating and bouncing in a rhythmic pattern, pastel palette, clean vector style, loop"},
+    {"id": "p06", "cat": "배경 루프", "title": "오로라 하늘", "tool": "gemini", "prompt": "Green and violet aurora borealis waving across a starry night sky, time-lapse, calm, wide shot, no people"},
 
-    {"cat": "타이틀·로고", "title": "빛 스윕 로고 리빌", "tool": "both", "prompt": "Cinematic logo reveal template, a metallic blank emblem emerges from darkness as a light sweep passes across it, lens flare, particles, centered composition, no text"},
-    {"cat": "타이틀·로고", "title": "글리치 인트로", "tool": "both", "prompt": "Digital glitch intro background, RGB split, scanlines, data noise flickering on black, cyberpunk motion graphics, 5 seconds, no text"},
-    {"cat": "타이틀·로고", "title": "종이 컷아웃 오프닝", "tool": "meta", "prompt": "Paper cut-out style animation, layered colorful paper hills and clouds sliding in from both sides to form a frame, stop-motion feel, empty center for title"},
-    {"cat": "타이틀·로고", "title": "골드 파티클 집결", "tool": "both", "prompt": "Thousands of golden particles swirling and converging into a glowing sphere at the center, dark background, luxurious motion graphics"},
+    {"id": "p07", "cat": "타이틀·로고", "title": "빛 스윕 로고 리빌", "tool": "both", "prompt": "Cinematic logo reveal template, a metallic blank emblem emerges from darkness as a light sweep passes across it, lens flare, particles, centered composition, no text"},
+    {"id": "p08", "cat": "타이틀·로고", "title": "글리치 인트로", "tool": "both", "prompt": "Digital glitch intro background, RGB split, scanlines, data noise flickering on black, cyberpunk motion graphics, 5 seconds, no text"},
+    {"id": "p09", "cat": "타이틀·로고", "title": "종이 컷아웃 오프닝", "tool": "meta", "prompt": "Paper cut-out style animation, layered colorful paper hills and clouds sliding in from both sides to form a frame, stop-motion feel, empty center for title"},
+    {"id": "p10", "cat": "타이틀·로고", "title": "골드 파티클 집결", "tool": "both", "prompt": "Thousands of golden particles swirling and converging into a glowing sphere at the center, dark background, luxurious motion graphics"},
 
-    {"cat": "파티클·이펙트", "title": "불꽃 스파크", "tool": "both", "prompt": "Orange fire sparks and embers rising on pure black background, slow motion, for overlay compositing"},
-    {"cat": "파티클·이펙트", "title": "연기 오버레이", "tool": "both", "prompt": "White smoke wisps drifting slowly on pure black background, overlay element, slow motion, high detail"},
-    {"cat": "파티클·이펙트", "title": "플렉서스 네트워크", "tool": "both", "prompt": "Plexus network of connected dots and lines slowly rotating in 3D, blue tech style, dark background, data visualization motion graphics"},
-    {"cat": "파티클·이펙트", "title": "컨페티 폭발", "tool": "both", "prompt": "Colorful confetti burst exploding toward the camera and falling down, celebration, white background, slow motion"},
+    {"id": "p11", "cat": "파티클·이펙트", "title": "불꽃 스파크", "tool": "both", "prompt": "Orange fire sparks and embers rising on pure black background, slow motion, for overlay compositing"},
+    {"id": "p12", "cat": "파티클·이펙트", "title": "연기 오버레이", "tool": "both", "prompt": "White smoke wisps drifting slowly on pure black background, overlay element, slow motion, high detail"},
+    {"id": "p13", "cat": "파티클·이펙트", "title": "플렉서스 네트워크", "tool": "both", "prompt": "Plexus network of connected dots and lines slowly rotating in 3D, blue tech style, dark background, data visualization motion graphics"},
+    {"id": "p14", "cat": "파티클·이펙트", "title": "컨페티 폭발", "tool": "both", "prompt": "Colorful confetti burst exploding toward the camera and falling down, celebration, white background, slow motion"},
 
-    {"cat": "전환(트랜지션)", "title": "잉크 와이프", "tool": "meta", "prompt": "Black ink brush stroke wiping across a white screen from left to right until fully covered, transition element, 2 seconds"},
-    {"cat": "전환(트랜지션)", "title": "라이트 릭", "tool": "both", "prompt": "Warm film light leak flares washing across black frame, orange and red, analog film transition overlay"},
-    {"cat": "전환(트랜지션)", "title": "셰이프 트랜지션", "tool": "both", "prompt": "Flat motion graphics transition, overlapping colored circles expanding from the center to fill the screen, then shrinking away, clean vector style"},
+    {"id": "p15", "cat": "전환(트랜지션)", "title": "잉크 와이프", "tool": "meta", "prompt": "Black ink brush stroke wiping across a white screen from left to right until fully covered, transition element, 2 seconds"},
+    {"id": "p16", "cat": "전환(트랜지션)", "title": "라이트 릭", "tool": "both", "prompt": "Warm film light leak flares washing across black frame, orange and red, analog film transition overlay"},
+    {"id": "p17", "cat": "전환(트랜지션)", "title": "셰이프 트랜지션", "tool": "both", "prompt": "Flat motion graphics transition, overlapping colored circles expanding from the center to fill the screen, then shrinking away, clean vector style"},
 
-    {"cat": "인포그래픽", "title": "성장 그래프", "tool": "both", "prompt": "Minimal 3D bar chart growing upward one by one with a glowing arrow rising above it, corporate blue and white, clean motion graphics, no numbers or text"},
-    {"cat": "인포그래픽", "title": "회전 지구 데이터", "tool": "both", "prompt": "Holographic digital earth globe slowly rotating with glowing connection arcs between cities, futuristic blue interface, dark background"},
-    {"cat": "인포그래픽", "title": "아이소메트릭 도시", "tool": "meta", "prompt": "Isometric low-poly city with tiny cars moving on roads and buildings popping up, bright flat colors, cute motion graphics loop"},
+    {"id": "p18", "cat": "인포그래픽", "title": "성장 그래프", "tool": "both", "prompt": "Minimal 3D bar chart growing upward one by one with a glowing arrow rising above it, corporate blue and white, clean motion graphics, no numbers or text"},
+    {"id": "p19", "cat": "인포그래픽", "title": "회전 지구 데이터", "tool": "both", "prompt": "Holographic digital earth globe slowly rotating with glowing connection arcs between cities, futuristic blue interface, dark background"},
+    {"id": "p20", "cat": "인포그래픽", "title": "아이소메트릭 도시", "tool": "meta", "prompt": "Isometric low-poly city with tiny cars moving on roads and buildings popping up, bright flat colors, cute motion graphics loop"},
 
-    {"cat": "B-roll", "title": "도시 야경 타임랩스", "tool": "gemini", "prompt": "Time-lapse of a city skyline at dusk turning into night, car light trails on the highway, wide shot, cinematic"},
-    {"cat": "B-roll", "title": "커피 클로즈업", "tool": "gemini", "prompt": "Close-up of latte art being poured into a white cup on a wooden table, soft morning window light, shallow depth of field, slow motion"},
-    {"cat": "B-roll", "title": "숲 속 햇살", "tool": "gemini", "prompt": "Sun rays streaming through a misty pine forest, slow dolly forward, birds chirping, peaceful, cinematic"},
-    {"cat": "B-roll", "title": "파도 드론샷", "tool": "both", "prompt": "Top-down drone shot of turquoise ocean waves rolling onto a white sand beach, slow motion, summer"}
+    {"id": "p21", "cat": "B-roll", "title": "도시 야경 타임랩스", "tool": "gemini", "prompt": "Time-lapse of a city skyline at dusk turning into night, car light trails on the highway, wide shot, cinematic"},
+    {"id": "p22", "cat": "B-roll", "title": "커피 클로즈업", "tool": "gemini", "prompt": "Close-up of latte art being poured into a white cup on a wooden table, soft morning window light, shallow depth of field, slow motion"},
+    {"id": "p23", "cat": "B-roll", "title": "숲 속 햇살", "tool": "gemini", "prompt": "Sun rays streaming through a misty pine forest, slow dolly forward, birds chirping, peaceful, cinematic"},
+    {"id": "p24", "cat": "B-roll", "title": "파도 드론샷", "tool": "both", "prompt": "Top-down drone shot of turquoise ocean waves rolling onto a white sand beach, slow motion, summer"}
   ]
 }

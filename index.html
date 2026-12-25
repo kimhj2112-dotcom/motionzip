@@ -47,7 +47,8 @@
   td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
   td.t{width:160px;font-weight:600}
   td.p{color:#c9cede;font-family:Consolas,monospace;font-size:12px;line-height:1.5}
-  td.a{width:240px;text-align:right;white-space:nowrap}
+  td.a{width:330px;text-align:right;white-space:nowrap}
+  tr.hl td{background:#2a1f45;transition:background .3s}
   .rec{font-size:11px;color:var(--dim);display:block;margin-top:4px;font-weight:400}
   /* modal */
   .modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:20;padding:30px}
@@ -197,12 +198,27 @@ async function loadPrompts(){
   const rec = {both:'추천: 둘 다', meta:'추천: Meta AI', gemini:'추천: Gemini'};
   $('#plist').innerHTML = cats.map(c=>`<h3 class="cat">${esc(c)}</h3><table>${
     PROMPTS.prompts.map((p,idx)=>[p,idx]).filter(([p])=>p.cat===c).map(([p,idx])=>`
-      <tr><td class="t">${esc(p.title)}<span class="rec">${rec[p.tool]||''}</span></td>
+      <tr id="row-${esc(p.id||idx)}"><td class="t">${esc(p.title)}<span class="rec">${rec[p.tool]||''}</span></td>
       <td class="p">${esc(p.prompt)}</td>
       <td class="a"><button class="btn sm meta" onclick="gen(${idx},'meta')">Meta AI로 생성</button>
-        <button class="btn sm gem" onclick="gen(${idx},'gemini')">Gemini로 생성</button></td></tr>`).join('')
+        <button class="btn sm gem" onclick="gen(${idx},'gemini')">Gemini로 생성</button>
+        <button class="btn sm" onclick="copyLink(${idx})" title="이 프롬프트로 바로 가는 주소 복사 (숏폼 설명 · 댓글 등에 붙여넣기)">🔗 링크 복사</button></td></tr>`).join('')
   }</table>`).join('');
 }
+/* 프롬프트 공유 링크: <지금 연 주소>/p/<id> → 서버가 /#p=<id> 로 보내서 그 줄을 펼쳐 보여 줌 */
+function promptLink(idx){ const p = PROMPTS.prompts[idx]; return location.origin + '/p/' + encodeURIComponent(p.id || idx); }
+async function copyLink(idx){
+  const link = promptLink(idx);
+  try { await navigator.clipboard.writeText(link); toast('🔗 링크 복사됨: '+link); } catch { prompt('복사해서 사용하세요', link); }
+}
+function openPromptFromHash(){
+  const m = location.hash.match(/^#p=([\w-]+)/); if(!m || !PROMPTS) return;
+  const row = document.getElementById('row-'+m[1]); if(!row) return toast('그 프롬프트를 찾을 수 없습니다');
+  document.querySelector('nav button[data-tab="prompts"]').click();
+  document.querySelectorAll('tr.hl').forEach(x=>x.classList.remove('hl'));
+  row.classList.add('hl'); row.scrollIntoView({behavior:'smooth', block:'center'});
+}
+window.addEventListener('hashchange', openPromptFromHash);
 async function gen(idx, site){
   const p = PROMPTS.prompts[idx], s = PROMPTS.sites.find(x=>x.id===site);
   const text = site==='gemini' ? 'Create a video: '+p.prompt : p.prompt;
@@ -254,7 +270,7 @@ function markDone(date, i, on){
   on ? s.add(i) : s.delete(i); all[date] = [...s]; localStorage.setItem('todayDone', JSON.stringify(all)); loadToday();
 }
 
-loadLib(); loadPrompts().then(loadToday);
+loadLib(); loadPrompts().then(()=>{ loadToday(); openPromptFromHash(); });
 </script>
 </body>
 </html>
