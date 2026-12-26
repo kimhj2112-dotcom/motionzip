@@ -48,6 +48,11 @@
   td.t{width:160px;font-weight:600}
   td.p{color:#c9cede;font-family:Consolas,monospace;font-size:12px;line-height:1.5}
   td.a{width:330px;text-align:right;white-space:nowrap}
+  td.p .en{display:block;margin-top:4px;color:var(--dim);font-size:11px}
+  .new{background:var(--ok);color:#000;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:6px;vertical-align:middle}
+  #upd{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  #upd .st{flex:1;font-size:13px;color:var(--dim);min-width:240px;line-height:1.6}
+  #upd .st b{color:var(--txt)}
   tr.hl td{background:#2a1f45;transition:background .3s}
   .rec{font-size:11px;color:var(--dim);display:block;margin-top:4px;font-weight:400}
   /* modal */
@@ -98,6 +103,12 @@
   <!-- 프롬프트 -->
   <section class="tab" id="tab-prompts">
     <div class="sites" id="sites"></div>
+    <div id="upd">
+      <button class="btn pri" id="updBtn" onclick="startUpdate()">🔄 업데이트 · 새 모션그래픽 수집</button>
+      <button class="btn sm" id="updStop" onclick="stopUpdate()" style="display:none">멈추기</button>
+      <div class="st" id="updSt">Claude가 크롬에서 <b>Meta AI</b>(페이스북 · 인스타그램 · 스레드 검색)와 <b>Gemini 웹검색</b>으로 새 프롬프트를 모아 한글로 저장합니다. 10~30분 걸려요.</div>
+      <label style="font-size:13px;color:var(--dim)"><input type="checkbox" id="showEn" onchange="loadPrompts()"> 영어 원문 보기</label>
+    </div>
     <p style="color:var(--dim);font-size:13px;margin:0">버튼을 누르면 <b>프롬프트가 클립보드에 복사</b>되고 해당 사이트가 열립니다. 붙여넣기(Ctrl+V)로 생성 → 다운로드 후 <b>‘다운로드 폴더에서 가져오기’</b> 탭에서 목록에 추가하세요.</p>
     <div id="plist"></div>
   </section>
@@ -196,10 +207,12 @@ async function loadPrompts(){
   $('#sites').innerHTML = PROMPTS.sites.map(s=>`<div class="site"><h3>${esc(s.name)}</h3><p>${esc(s.note)}</p><a class="btn ${s.id==='meta'?'meta':'gem'}" href="${s.url}" target="_blank">${esc(s.name)} 열기</a></div>`).join('');
   const cats = [...new Set(PROMPTS.prompts.map(p=>p.cat))];
   const rec = {both:'추천: 둘 다', meta:'추천: Meta AI', gemini:'추천: Gemini'};
+  const FROM = {facebook:'페이스북', instagram:'인스타그램', threads:'스레드', 'gemini-web':'Gemini 웹검색'};
+  const showEn = $('#showEn').checked, weekAgo = new Date(Date.now()-7*864e5).toISOString().slice(0,10);
   $('#plist').innerHTML = cats.map(c=>`<h3 class="cat">${esc(c)}</h3><table>${
     PROMPTS.prompts.map((p,idx)=>[p,idx]).filter(([p])=>p.cat===c).map(([p,idx])=>`
-      <tr id="row-${esc(p.id||idx)}"><td class="t">${esc(p.title)}<span class="rec">${rec[p.tool]||''}</span></td>
-      <td class="p">${esc(p.prompt)}</td>
+      <tr id="row-${esc(p.id||idx)}"><td class="t">${esc(p.title)}${p.added && p.added>=weekAgo ? '<span class="new">NEW</span>':''}<span class="rec">${rec[p.tool]||''}</span>${p.source?`<span class="rec">출처: ${esc(FROM[p.source]||p.source)}${p.ref?(/^https?:\/\//.test(p.ref)?` · <a href="${esc(p.ref)}" target="_blank" style="color:var(--dim)">원문</a>`:' · '+esc(p.ref)):''}</span>`:''}</td>
+      <td class="p">${esc(p.prompt)}${showEn && p.prompt_en ? `<span class="en">${esc(p.prompt_en)}</span>`:''}</td>
       <td class="a"><button class="btn sm meta" onclick="gen(${idx},'meta')">Meta AI로 생성</button>
         <button class="btn sm gem" onclick="gen(${idx},'gemini')">Gemini로 생성</button>
         <button class="btn sm" onclick="copyLink(${idx})" title="이 프롬프트로 바로 가는 주소 복사 (숏폼 설명 · 댓글 등에 붙여넣기)">🔗 링크 복사</button></td></tr>`).join('')
@@ -221,10 +234,39 @@ function openPromptFromHash(){
 window.addEventListener('hashchange', openPromptFromHash);
 async function gen(idx, site){
   const p = PROMPTS.prompts[idx], s = PROMPTS.sites.find(x=>x.id===site);
-  const text = site==='gemini' ? 'Create a video: '+p.prompt : p.prompt;
+  const text = site==='gemini' ? '동영상 만들어 줘: '+p.prompt : p.prompt;
   try { await navigator.clipboard.writeText(text); toast('📋 프롬프트 복사됨 → '+s.name+'에 붙여넣기 하세요'); } catch { prompt('복사해서 사용하세요', text); }
   localStorage.setItem('lastPrompt', JSON.stringify({title:p.title, prompt:p.prompt, source:site}));
   window.open(s.url, '_blank');
+}
+
+/* ---------- 업데이트 (Claude in Chrome으로 새 프롬프트 수집) ---------- */
+let updTimer = null;
+async function startUpdate(){
+  if(!confirm('Claude가 크롬에서 Meta AI와 Gemini를 열어 새 모션그래픽 프롬프트를 모읍니다.\n10~30분 걸리고, 그동안 크롬에 새 탭이 열려 움직입니다. 시작할까요?')) return;
+  const r = await api('/api/update', {});
+  if(!r.ok) return toast('시작 못 함: '+r.error);
+  toast('🔄 업데이트를 시작했어요'); pollUpdate();
+}
+async function stopUpdate(){ await api('/api/update/cancel', {}); toast('멈추는 중…'); }
+async function pollUpdate(){
+  clearTimeout(updTimer);
+  const s = await api('/api/update');
+  const st = $('#updSt');
+  $('#updBtn').disabled = !!s.running; $('#updStop').style.display = s.running ? '' : 'none';
+  if(s.running){
+    st.innerHTML = `<b>⏳ 수집 중</b> (${esc(s.started)} 시작 · 동작 ${s.steps}번)<br>${esc(s.last)}`;
+    st.dataset.running = '1'; updTimer = setTimeout(pollUpdate, 3000); return;
+  }
+  if(s.finished){
+    const was = st.dataset.running === '1';
+    st.innerHTML = s.error ? `<b>⚠ 마지막 업데이트 실패</b> (${esc(s.finished)}) — ${esc(s.error)}`
+      : `<b>✅ 마지막 업데이트</b> ${esc(s.finished)} · ${s.found??0}개 찾음 · <b>새로 ${s.added.length}개 추가</b>`
+        + (s.added.length ? '<br>'+s.added.map(a=>esc(a.title)).join(', ') : '')
+        + (s.notes?.length ? '<br>'+s.notes.map(esc).join(' / ') : '');
+    if(was){ toast(s.error ? '업데이트 실패' : `✅ 새 프롬프트 ${s.added.length}개 추가`); loadPrompts(); }
+  }
+  st.dataset.running = s.running ? '1' : '0';
 }
 
 /* ---------- 다운로드 폴더 ---------- */
@@ -270,7 +312,7 @@ function markDone(date, i, on){
   on ? s.add(i) : s.delete(i); all[date] = [...s]; localStorage.setItem('todayDone', JSON.stringify(all)); loadToday();
 }
 
-loadLib(); loadPrompts().then(()=>{ loadToday(); openPromptFromHash(); });
+loadLib(); loadPrompts().then(()=>{ loadToday(); openPromptFromHash(); pollUpdate(); });
 </script>
 </body>
 </html>

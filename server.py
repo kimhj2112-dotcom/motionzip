@@ -17,6 +17,8 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from update_prompts import FILE_LOCK as PROMPT_LOCK, Updater
+
 ROOT = Path(__file__).resolve().parent
 VIDEO_DIR = ROOT / "videos"
 DATA_DIR = ROOT / "data"
@@ -27,6 +29,7 @@ VIDEO_EXT = {".mp4", ".webm", ".mov", ".m4v", ".gif", ".mkv"}
 MAX_BYTES = 1024 * 1024 * 1024  # 1GB
 PORT = 8765
 LOCK = threading.Lock()
+UPDATER = Updater()
 
 VIDEO_DIR.mkdir(exist_ok=True)
 DATA_DIR.mkdir(exist_ok=True)
@@ -193,7 +196,10 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/library":
             return self.send_json(sync_folder())
         if p == "/api/prompts":
-            return self.send_json(json.loads(PROMPT_FILE.read_text(encoding="utf-8")))
+            with PROMPT_LOCK:
+                return self.send_json(json.loads(PROMPT_FILE.read_text(encoding="utf-8")))
+        if p == "/api/update":
+            return self.send_json(UPDATER.status())
         m = re.fullmatch(r"/p/([A-Za-z0-9_-]{1,20})/?", p)
         if m:  # 프롬프트 공유용 짧은 주소 → 그 프롬프트가 펼쳐진 화면으로
             self.send_response(302)
@@ -225,6 +231,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.api_delete(data)
             if p == "/api/reveal":
                 return self.api_reveal(data)
+            if p == "/api/update":
+                ok, msg = UPDATER.start()
+                return self.send_json({"ok": ok, "error": msg}, 200 if ok else 409)
+            if p == "/api/update/cancel":
+                return self.send_json({"ok": UPDATER.cancel()})
             self.send_error(404)
         except Exception as e:  # noqa
             self.send_json({"ok": False, "error": str(e)}, 500)

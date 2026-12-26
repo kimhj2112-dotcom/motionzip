@@ -10,3 +10,4 @@ venv/
 node_modules/
 __pycache__/
 .env
+data/update_status.json
