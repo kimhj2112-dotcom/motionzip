@@ -21,6 +21,7 @@ from update_prompts import FILE_LOCK as PROMPT_LOCK, Updater
 
 ROOT = Path(__file__).resolve().parent
 VIDEO_DIR = ROOT / "videos"
+IMAGE_DIR = ROOT / "images"  # 프롬프트 대표 이미지 (GitHub에 함께 올림)
 DATA_DIR = ROOT / "data"
 LIB_FILE = DATA_DIR / "library.json"
 PROMPT_FILE = DATA_DIR / "prompts.json"
@@ -212,6 +213,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(json.loads(f.read_text(encoding="utf-8")) if f.exists() else None)
         if p == "/api/downloads":
             return self.send_json(download_candidates())
+        if p.startswith("/images/"):
+            f = (IMAGE_DIR / p[len("/images/"):]).resolve()
+            if f.parent != IMAGE_DIR.resolve():
+                return self.send_error(403)
+            return self.send_file(f)
         if p.startswith("/videos/"):
             f = (VIDEO_DIR / p[len("/videos/"):]).resolve()
             if f.parent != VIDEO_DIR:

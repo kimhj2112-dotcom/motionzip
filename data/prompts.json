@@ -20,7 +20,9 @@
       "title": "그라데이션 블롭 루프",
       "tool": "both",
       "prompt": "끊김 없이 반복되는 추상 배경, 보라·파랑·분홍의 부드럽게 빛나는 그라데이션 덩어리들이 천천히 형태를 바꾸며 떠다님, 매끄러운 모션그래픽, 미니멀, 4K, 글자 없음",
-      "prompt_en": "Seamless looping abstract background, soft glowing gradient blobs in purple, blue and pink slowly morphing and drifting, smooth motion graphics, minimal, 4K, no text"
+      "prompt_en": "Seamless looping abstract background, soft glowing gradient blobs in purple, blue and pink slowly morphing and drifting, smooth motion graphics, minimal, 4K, no text",
+      "image": "images/p01.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p02",
@@ -28,7 +30,9 @@
       "title": "네온 그리드 터널",
       "tool": "both",
       "prompt": "레트로 신스웨이브 네온 그리드 터널, 카메라가 끝없이 앞으로 날아감, 마젠타와 시안 선, 어두운 배경, 끊김 없는 루프, 모션그래픽 스타일, 글자 없음",
-      "prompt_en": "Retro synthwave neon grid tunnel, camera flying forward endlessly, magenta and cyan lines, dark background, seamless loop, motion graphics style, no text"
+      "prompt_en": "Retro synthwave neon grid tunnel, camera flying forward endlessly, magenta and cyan lines, dark background, seamless loop, motion graphics style, no text",
+      "image": "images/p02.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p03",
@@ -36,7 +40,9 @@
       "title": "보케 라이트",
       "tool": "both",
       "prompt": "어두운 배경 위로 천천히 떠다니는 황금빛 보케 빛 입자, 얕은 피사계 심도, 우아한 분위기, 끊김 없는 루프, 글자 없음",
-      "prompt_en": "Golden bokeh light particles floating slowly on a dark background, shallow depth of field, elegant, seamless loop, no text"
+      "prompt_en": "Golden bokeh light particles floating slowly on a dark background, shallow depth of field, elegant, seamless loop, no text",
+      "image": "images/p03.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p04",
@@ -44,7 +50,9 @@
       "title": "잉크 확산",
       "tool": "gemini",
       "prompt": "맑은 물속에서 알록달록한 잉크 방울이 피어나며 소용돌이치는 매크로 촬영, 슬로모션, 흰 배경, 영화 같은 조명",
-      "prompt_en": "Macro shot of colorful ink drops blooming and swirling in clear water, slow motion, white background, cinematic lighting"
+      "prompt_en": "Macro shot of colorful ink drops blooming and swirling in clear water, slow motion, white background, cinematic lighting",
+      "image": "images/p04.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p05",
@@ -52,7 +60,9 @@
       "title": "기하학 패턴",
       "tool": "both",
       "prompt": "평면 2D 모션그래픽, 알록달록한 도형(원·삼각형·사각형)이 리드미컬한 패턴으로 회전하고 튀어 오름, 파스텔 색감, 깔끔한 벡터 스타일, 루프",
-      "prompt_en": "Flat 2D motion graphics, colorful geometric shapes (circles, triangles, squares) rotating and bouncing in a rhythmic pattern, pastel palette, clean vector style, loop"
+      "prompt_en": "Flat 2D motion graphics, colorful geometric shapes (circles, triangles, squares) rotating and bouncing in a rhythmic pattern, pastel palette, clean vector style, loop",
+      "image": "images/p05.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p06",
@@ -60,7 +70,9 @@
       "title": "오로라 하늘",
       "tool": "gemini",
       "prompt": "별이 가득한 밤하늘을 가로질러 일렁이는 초록·보랏빛 오로라, 타임랩스, 고요한 분위기, 와이드 샷, 사람 없음",
-      "prompt_en": "Green and violet aurora borealis waving across a starry night sky, time-lapse, calm, wide shot, no people"
+      "prompt_en": "Green and violet aurora borealis waving across a starry night sky, time-lapse, calm, wide shot, no people",
+      "image": "images/p06.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p07",
@@ -68,7 +80,9 @@
       "title": "빛 스윕 로고 리빌",
       "tool": "both",
       "prompt": "영화 같은 로고 등장 템플릿, 빈 금속 엠블럼이 어둠 속에서 나타나고 빛줄기가 그 위를 쓸고 지나감, 렌즈 플레어, 파티클, 가운데 정렬 구도, 글자 없음",
-      "prompt_en": "Cinematic logo reveal template, a metallic blank emblem emerges from darkness as a light sweep passes across it, lens flare, particles, centered composition, no text"
+      "prompt_en": "Cinematic logo reveal template, a metallic blank emblem emerges from darkness as a light sweep passes across it, lens flare, particles, centered composition, no text",
+      "image": "images/p07.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p08",
@@ -76,7 +90,9 @@
       "title": "글리치 인트로",
       "tool": "both",
       "prompt": "디지털 글리치 인트로 배경, RGB 분리, 주사선, 검은 화면 위에서 깜빡이는 데이터 노이즈, 사이버펑크 모션그래픽, 5초, 글자 없음",
-      "prompt_en": "Digital glitch intro background, RGB split, scanlines, data noise flickering on black, cyberpunk motion graphics, 5 seconds, no text"
+      "prompt_en": "Digital glitch intro background, RGB split, scanlines, data noise flickering on black, cyberpunk motion graphics, 5 seconds, no text",
+      "image": "images/p08.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p09",
@@ -84,7 +100,9 @@
       "title": "종이 컷아웃 오프닝",
       "tool": "meta",
       "prompt": "종이 컷아웃 스타일 애니메이션, 겹겹이 쌓인 색종이 언덕과 구름이 양옆에서 밀려 들어와 액자를 만듦, 스톱모션 느낌, 제목이 들어갈 가운데는 비워 둠",
-      "prompt_en": "Paper cut-out style animation, layered colorful paper hills and clouds sliding in from both sides to form a frame, stop-motion feel, empty center for title"
+      "prompt_en": "Paper cut-out style animation, layered colorful paper hills and clouds sliding in from both sides to form a frame, stop-motion feel, empty center for title",
+      "image": "images/p09.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p10",
@@ -92,7 +110,9 @@
       "title": "골드 파티클 집결",
       "tool": "both",
       "prompt": "수천 개의 황금 입자가 소용돌이치며 가운데로 모여 빛나는 구체가 됨, 어두운 배경, 고급스러운 모션그래픽",
-      "prompt_en": "Thousands of golden particles swirling and converging into a glowing sphere at the center, dark background, luxurious motion graphics"
+      "prompt_en": "Thousands of golden particles swirling and converging into a glowing sphere at the center, dark background, luxurious motion graphics",
+      "image": "images/p10.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p11",
@@ -100,7 +120,9 @@
       "title": "불꽃 스파크",
       "tool": "both",
       "prompt": "새까만 배경 위로 피어오르는 주황색 불꽃 스파크와 불씨, 슬로모션, 오버레이 합성용",
-      "prompt_en": "Orange fire sparks and embers rising on pure black background, slow motion, for overlay compositing"
+      "prompt_en": "Orange fire sparks and embers rising on pure black background, slow motion, for overlay compositing",
+      "image": "images/p11.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p12",
@@ -108,7 +130,9 @@
       "title": "연기 오버레이",
       "tool": "both",
       "prompt": "새까만 배경 위로 천천히 흘러가는 하얀 연기 줄기, 오버레이 소스, 슬로모션, 디테일 높게",
-      "prompt_en": "White smoke wisps drifting slowly on pure black background, overlay element, slow motion, high detail"
+      "prompt_en": "White smoke wisps drifting slowly on pure black background, overlay element, slow motion, high detail",
+      "image": "images/p12.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p13",
@@ -116,7 +140,9 @@
       "title": "플렉서스 네트워크",
       "tool": "both",
       "prompt": "서로 연결된 점과 선으로 이루어진 플렉서스 네트워크가 3D로 천천히 회전, 파란 테크 스타일, 어두운 배경, 데이터 시각화 모션그래픽",
-      "prompt_en": "Plexus network of connected dots and lines slowly rotating in 3D, blue tech style, dark background, data visualization motion graphics"
+      "prompt_en": "Plexus network of connected dots and lines slowly rotating in 3D, blue tech style, dark background, data visualization motion graphics",
+      "image": "images/p13.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p14",
@@ -124,7 +150,9 @@
       "title": "컨페티 폭발",
       "tool": "both",
       "prompt": "알록달록한 컨페티(꽃가루)가 카메라 쪽으로 터져 나왔다가 아래로 떨어짐, 축하 분위기, 흰 배경, 슬로모션",
-      "prompt_en": "Colorful confetti burst exploding toward the camera and falling down, celebration, white background, slow motion"
+      "prompt_en": "Colorful confetti burst exploding toward the camera and falling down, celebration, white background, slow motion",
+      "image": "images/p14.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p15",
@@ -132,7 +160,9 @@
       "title": "잉크 와이프",
       "tool": "meta",
       "prompt": "검은 먹물 붓질이 흰 화면을 왼쪽에서 오른쪽으로 쓸고 지나가 화면을 완전히 덮음, 전환 소스, 2초",
-      "prompt_en": "Black ink brush stroke wiping across a white screen from left to right until fully covered, transition element, 2 seconds"
+      "prompt_en": "Black ink brush stroke wiping across a white screen from left to right until fully covered, transition element, 2 seconds",
+      "image": "images/p15.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p16",
@@ -140,7 +170,9 @@
       "title": "라이트 릭",
       "tool": "both",
       "prompt": "검은 화면 위로 번지는 따뜻한 필름 빛샘(라이트 릭) 플레어, 주황과 빨강, 아날로그 필름 전환 오버레이",
-      "prompt_en": "Warm film light leak flares washing across black frame, orange and red, analog film transition overlay"
+      "prompt_en": "Warm film light leak flares washing across black frame, orange and red, analog film transition overlay",
+      "image": "images/p16.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p17",
@@ -148,7 +180,9 @@
       "title": "셰이프 트랜지션",
       "tool": "both",
       "prompt": "평면 모션그래픽 전환, 겹쳐진 색색의 원들이 가운데서 커지며 화면을 채웠다가 다시 줄어들며 사라짐, 깔끔한 벡터 스타일",
-      "prompt_en": "Flat motion graphics transition, overlapping colored circles expanding from the center to fill the screen, then shrinking away, clean vector style"
+      "prompt_en": "Flat motion graphics transition, overlapping colored circles expanding from the center to fill the screen, then shrinking away, clean vector style",
+      "image": "images/p17.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p18",
@@ -156,7 +190,9 @@
       "title": "성장 그래프",
       "tool": "both",
       "prompt": "미니멀한 3D 막대그래프가 하나씩 위로 자라나고 그 위로 빛나는 화살표가 솟아오름, 기업용 파랑·흰색, 깔끔한 모션그래픽, 숫자·글자 없음",
-      "prompt_en": "Minimal 3D bar chart growing upward one by one with a glowing arrow rising above it, corporate blue and white, clean motion graphics, no numbers or text"
+      "prompt_en": "Minimal 3D bar chart growing upward one by one with a glowing arrow rising above it, corporate blue and white, clean motion graphics, no numbers or text",
+      "image": "images/p18.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p19",
@@ -164,7 +200,9 @@
       "title": "회전 지구 데이터",
       "tool": "both",
       "prompt": "홀로그램 디지털 지구본이 천천히 회전하고 도시들 사이로 빛나는 연결 곡선이 이어짐, 미래적인 파란 인터페이스, 어두운 배경",
-      "prompt_en": "Holographic digital earth globe slowly rotating with glowing connection arcs between cities, futuristic blue interface, dark background"
+      "prompt_en": "Holographic digital earth globe slowly rotating with glowing connection arcs between cities, futuristic blue interface, dark background",
+      "image": "images/p19.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p20",
@@ -172,7 +210,9 @@
       "title": "아이소메트릭 도시",
       "tool": "meta",
       "prompt": "아이소메트릭 로우폴리 도시, 작은 자동차들이 도로를 달리고 건물들이 톡톡 솟아오름, 밝은 평면 색감, 귀여운 모션그래픽 루프",
-      "prompt_en": "Isometric low-poly city with tiny cars moving on roads and buildings popping up, bright flat colors, cute motion graphics loop"
+      "prompt_en": "Isometric low-poly city with tiny cars moving on roads and buildings popping up, bright flat colors, cute motion graphics loop",
+      "image": "images/p20.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p21",
@@ -180,7 +220,9 @@
       "title": "도시 야경 타임랩스",
       "tool": "gemini",
       "prompt": "해 질 녘에서 밤으로 바뀌는 도시 스카이라인 타임랩스, 고속도로 위 자동차 불빛 궤적, 와이드 샷, 영화 같은 느낌",
-      "prompt_en": "Time-lapse of a city skyline at dusk turning into night, car light trails on the highway, wide shot, cinematic"
+      "prompt_en": "Time-lapse of a city skyline at dusk turning into night, car light trails on the highway, wide shot, cinematic",
+      "image": "images/p21.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p22",
@@ -188,7 +230,9 @@
       "title": "커피 클로즈업",
       "tool": "gemini",
       "prompt": "나무 테이블 위 흰 컵에 라테 아트를 붓는 클로즈업, 부드러운 아침 창가 빛, 얕은 피사계 심도, 슬로모션",
-      "prompt_en": "Close-up of latte art being poured into a white cup on a wooden table, soft morning window light, shallow depth of field, slow motion"
+      "prompt_en": "Close-up of latte art being poured into a white cup on a wooden table, soft morning window light, shallow depth of field, slow motion",
+      "image": "images/p22.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p23",
@@ -196,7 +240,9 @@
       "title": "숲 속 햇살",
       "tool": "gemini",
       "prompt": "안개 낀 소나무 숲 사이로 쏟아지는 햇살, 천천히 앞으로 들어가는 달리 샷, 새소리, 평화로운 분위기, 영화 같은 느낌",
-      "prompt_en": "Sun rays streaming through a misty pine forest, slow dolly forward, birds chirping, peaceful, cinematic"
+      "prompt_en": "Sun rays streaming through a misty pine forest, slow dolly forward, birds chirping, peaceful, cinematic",
+      "image": "images/p23.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p24",
@@ -204,7 +250,9 @@
       "title": "파도 드론샷",
       "tool": "both",
       "prompt": "하얀 모래 해변으로 밀려오는 청록빛 파도를 위에서 내려다본 드론 샷, 슬로모션, 여름",
-      "prompt_en": "Top-down drone shot of turquoise ocean waves rolling onto a white sand beach, slow motion, summer"
+      "prompt_en": "Top-down drone shot of turquoise ocean waves rolling onto a white sand beach, slow motion, summer",
+      "image": "images/p24.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p25",
@@ -215,7 +263,9 @@
       "prompt_en": "Animate the words \"MAKE THE THING\" as kinetic typography. Each word enters with a different move: drops from the top, slides in from the left, scales up from tiny, splits into letters that snap together. Then all four words stack in the centre and hold for 1 second. STYLE: Swiss poster. Off-white background, black heavy sans serif, one red accent bar that wipes in under the stack. 6-second animation at 16:9, loops forever. No gradients, no glow, no drop shadows.",
       "source": "instagram",
       "ref": "https://www.instagram.com/reel/DhN7g4vzRrj/ (cindiezhu)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p25.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p26",
@@ -226,7 +276,9 @@
       "prompt_en": "Animate a logo reveal for a made-up studio called \"ORBIT STUDIO\". Three circles roll in from the left, bump into each other, then snap into a ring. The words ORBIT STUDIO type out letter by letter to the right of the ring, then everything holds for 1 second. STYLE: Bauhaus. Off-white background, cobalt blue, mustard yellow and brick red shapes, black geometric sans serif. 5-second animation at 16:9. No gradients, no glow, no drop shadows.",
       "source": "instagram",
       "ref": "https://www.instagram.com/reel/DhN7g4vzRrj/ (cindiezhu)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p26.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p27",
@@ -237,7 +289,9 @@
       "prompt_en": "Animate a lower third for a talking-head video. A bar in deep forest green slides up into the bottom left. The name and the role slide up into it, a small \"LIVE\" pill pulses twice, and everything wipes out. STYLE: editorial. Forest green bar, cream text, name in a serif, the role in a monospace font, 16:9. No gradients, no glow, no drop shadows.",
       "source": "instagram",
       "ref": "https://www.instagram.com/reel/DhN7g4vzRrj/ (cindiezhu)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p27.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p28",
@@ -248,7 +302,9 @@
       "prompt_en": "Draw and animate a small isometric desk scene: a laptop whose lid opens, a mug with three steam lines rising, a potted plant that sways, and a wall clock whose hand ticks round. Everything sits on one isometric floor tile in the centre. STYLE: pastel flat illustration. Lilac background, mint, peach and butter yellow objects, thin dark navy outlines. 6-second animation at 16:9, loops forever.",
       "source": "instagram",
       "ref": "https://www.instagram.com/reel/DhN7g4vzRrj/ (cindiezhu)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p28.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p29",
@@ -259,7 +315,9 @@
       "prompt_en": "Create a clean logo animation with smooth motion and modern transitions",
       "source": "instagram",
       "ref": "https://www.instagram.com/reel/DUnk0E_jSPI/ (sferro.ai)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p29.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p30",
@@ -270,7 +328,9 @@
       "prompt_en": "Create a living pixel ocean driven by layered FBM waves…",
       "source": "instagram",
       "ref": "https://www.instagram.com/p/DZfKHm9j2R1/ (lottie.files)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p30.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p31",
@@ -281,7 +341,9 @@
       "prompt_en": "",
       "source": "instagram",
       "ref": "https://www.instagram.com/p/DZfKHm9j2R1/ (lottie.files)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p31.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p32",
@@ -292,7 +354,9 @@
       "prompt_en": "Smooth rotation with soft lighting",
       "source": "instagram",
       "ref": "https://www.instagram.com/reel/DRoiZCqDTbc/ (yleintech)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p32.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p33",
@@ -303,7 +367,9 @@
       "prompt_en": "/rainbowsplit: prism light effect",
       "source": "instagram",
       "ref": "https://www.instagram.com/p/Dcjb1vpn6Hf/ (sifuyik)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p33.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p34",
@@ -314,7 +380,9 @@
       "prompt_en": "/spinblur: dynamic radial blur",
       "source": "instagram",
       "ref": "https://www.instagram.com/p/Dcjb1vpn6Hf/ (sifuyik)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p34.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p35",
@@ -325,7 +393,9 @@
       "prompt_en": "smooth liquid chrome flowing over the hair, slow controlled movement, clean reflections, realistic light (원문은 머리카락 대상 → 추상 조형물로 바꿈)",
       "source": "instagram",
       "ref": "https://www.instagram.com/reel/DUQMtBQDH6d/ (kevinwinnik)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p35.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p36",
@@ -336,7 +406,9 @@
       "prompt_en": "",
       "source": "instagram",
       "ref": "https://www.instagram.com/p/DQr7dVejgZQ/ (tumifnx)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p36.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p37",
@@ -347,7 +419,9 @@
       "prompt_en": "",
       "source": "instagram",
       "ref": "https://www.instagram.com/p/DTUwGkIEiYp/ (elicoleman_)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p37.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p38",
@@ -358,7 +432,9 @@
       "prompt_en": "",
       "source": "instagram",
       "ref": "https://www.instagram.com/p/DTUwGkIEiYp/ (elicoleman_)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p38.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p39",
@@ -369,7 +445,9 @@
       "prompt_en": "Word by word, one word on the screen at a time: did, you, know, that, this, model, can, do, pretty, good, text!? each word appears with a different animated style, perfect pacing to a rhythm, sizzle reel.",
       "source": "threads",
       "ref": "https://www.threads.com/@google/post/DZNaSgvEkFc",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p39.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p40",
@@ -380,7 +458,9 @@
       "prompt_en": "/logo hologram",
       "source": "threads",
       "ref": "https://www.threads.com/@an.drejohn/post/DgUCR-5GLAT",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p40.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p41",
@@ -391,7 +471,9 @@
       "prompt_en": "/logo forge",
       "source": "threads",
       "ref": "https://www.threads.com/@an.drejohn/post/DgUCR-5GLAT",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p41.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p42",
@@ -402,7 +484,9 @@
       "prompt_en": "/logo magnetic",
       "source": "threads",
       "ref": "https://www.threads.com/@an.drejohn/post/DgUCR-5GLAT",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p42.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p43",
@@ -413,7 +497,9 @@
       "prompt_en": "Create a seamless animated GIF using my uploaded logo. Add a sophisticated reveal animation using subtle movement, light, and shadow. Preserve the original logo design, proportions, typography, and brand colors. Make the animation clean and professional.",
       "source": "threads",
       "ref": "https://www.threads.com/@thetamrasimons/post/DgjZ9F-FCq0",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p43.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p44",
@@ -424,7 +510,9 @@
       "prompt_en": "Create an isometric product launch loop with staggered reveals and synced swoosh audio",
       "source": "threads",
       "ref": "https://www.threads.com/@md.ayubmondol/post/Dgevg8EE_uH",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p44.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p45",
@@ -435,7 +523,9 @@
       "prompt_en": "",
       "source": "threads",
       "ref": "https://www.threads.com/@mr.pr0mpt/post/DXHePIlEUzC",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p45.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p46",
@@ -446,7 +536,9 @@
       "prompt_en": "A static infographic layout with fixed text elements… (text stays fixed; only graphic elements move subtly: blinking, arrow pulse, icon wiggle, chart fill; locked camera)",
       "source": "facebook",
       "ref": "https://www.facebook.com/yikchanltd/posts/pfbid02f58Bi3RQcSqtFyucsB7XA26235ty628jPoVgmMpuAV14NBXGmS7cWgPEuxNLXHfSl (Yik Chan)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p46.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p47",
@@ -457,7 +549,9 @@
       "prompt_en": "digital grid construction",
       "source": "facebook",
       "ref": "https://www.facebook.com/mozammalhoquoffical/posts/pfbid02vuMbw5Mm5EcAaxqn9N4Jpz1UtLgsnVzVRkztN73t1dqQkFXYf2GEGKnkF6dmwuqCl (Mozammal Hoqe)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p47.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p48",
@@ -468,7 +562,9 @@
       "prompt_en": "liquid metal formation",
       "source": "facebook",
       "ref": "https://www.facebook.com/mozammalhoquoffical/posts/pfbid02vuMbw5Mm5EcAaxqn9N4Jpz1UtLgsnVzVRkztN73t1dqQkFXYf2GEGKnkF6dmwuqCl (Mozammal Hoqe)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p48.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p49",
@@ -479,7 +575,9 @@
       "prompt_en": "glass refraction",
       "source": "facebook",
       "ref": "https://www.facebook.com/mozammalhoquoffical/posts/pfbid02vuMbw5Mm5EcAaxqn9N4Jpz1UtLgsnVzVRkztN73t1dqQkFXYf2GEGKnkF6dmwuqCl (Mozammal Hoqe)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p49.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p50",
@@ -490,7 +588,9 @@
       "prompt_en": "energy pulse",
       "source": "facebook",
       "ref": "https://www.facebook.com/mozammalhoquoffical/posts/pfbid02vuMbw5Mm5EcAaxqn9N4Jpz1UtLgsnVzVRkztN73t1dqQkFXYf2GEGKnkF6dmwuqCl (Mozammal Hoqe)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p50.jpg",
+      "image_by": "meta"
     },
     {
       "id": "p51",
@@ -501,7 +601,9 @@
       "prompt_en": "product to logo transition",
       "source": "facebook",
       "ref": "https://www.facebook.com/mozammalhoquoffical/posts/pfbid02vuMbw5Mm5EcAaxqn9N4Jpz1UtLgsnVzVRkztN73t1dqQkFXYf2GEGKnkF6dmwuqCl (Mozammal Hoqe)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p51.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p52",
@@ -512,7 +614,9 @@
       "prompt_en": "Look: anime style, soft colors / Light: warm lamp, city bokeh / Motion: rain drops, steady, slow / Extras: cat sleeping on the sill / Loop: last frame = first",
       "source": "facebook",
       "ref": "https://www.facebook.com/reel/925225300453371/ (prompt lab)",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p52.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p53",
@@ -523,7 +627,9 @@
       "prompt_en": "A slow-motion neon liquid forms the word '[WORD]' in midair, macro close-up, glossy fluid physics, black void background, specular highlights, reflective floor, camera pans 15 degrees, 8-second seamless loop, cyberpunk color palette, 120 fps feel, add light mist, sharp focus.",
       "source": "gemini-web",
       "ref": "https://sider.ai/blog/ai-tools/top-20-prompts-to-generate-ai-videos-for-meta-vibes-feed",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p53.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p54",
@@ -534,7 +640,9 @@
       "prompt_en": "Flat-lay desk with colorful sticker explosions popping onto the surface in sync, each sticker snapping with a paper flick sound, clean lighting, stop-motion style but smooth interpolation, pastel background, camera slight tilt jitter, 6-second loop, end where it begins.",
       "source": "gemini-web",
       "ref": "https://sider.ai/blog/ai-tools/top-20-prompts-to-generate-ai-videos-for-meta-vibes-feed",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p54.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p55",
@@ -545,7 +653,9 @@
       "prompt_en": "First-person drive through a glowing synthwave city at night, neon reflections, wet asphalt, palm silhouettes, gentle camera bob, speed lines, lens bloom, 8 seconds, loop by returning to start frame, ultra-saturated magentas and cyans.",
       "source": "gemini-web",
       "ref": "https://sider.ai/blog/ai-tools/top-20-prompts-to-generate-ai-videos-for-meta-vibes-feed",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p55.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p56",
@@ -556,7 +666,9 @@
       "prompt_en": "Tiny city diorama with cars and trains moving, tilt-shift lens, sunny afternoon, exaggerated depth-of-field, camera crane from high to low, 8-second loop, subtle lens flares, playful mood.",
       "source": "gemini-web",
       "ref": "https://sider.ai/blog/ai-tools/top-20-prompts-to-generate-ai-videos-for-meta-vibes-feed",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p56.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p57",
@@ -567,7 +679,9 @@
       "prompt_en": "End Frame: Galaxy swirling in deep space. Prompt: Morph transition. The pupil of the eye expands rapidly, dissolving into the black hole at the center of the galaxy. Match the rotation of the iris.",
       "source": "gemini-web",
       "ref": "https://medium.com/@creativeaininja/how-to-actually-control-next-gen-video-ai-runway-kling-veo-and-sora-prompting-strategies-92ef0055658b",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p57.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p58",
@@ -578,7 +692,9 @@
       "prompt_en": "Beat 0-4s: Slow motion, character walks toward camera. Beat 4s: EXPLOSION of color, rapid zoom (synced to bass drop)",
       "source": "gemini-web",
       "ref": "https://medium.com/@creativeaininja/how-to-actually-control-next-gen-video-ai-runway-kling-veo-and-sora-prompting-strategies-92ef0055658b",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p58.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p59",
@@ -589,7 +705,9 @@
       "prompt_en": "Create a 15-second kinetic typography video using exactly these words: 'Think bigger. Start smaller. Make it happen.' Reveal one phrase at a time, let 'happen' become the final focal point, and hold the last phrase. Use bold white type on charcoal with a coral accent. Keep every word readable. Add background music. 9:16.",
       "source": "gemini-web",
       "ref": "https://flowith.io/tools/ai-kinetic-typography-generator/",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p59.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p60",
@@ -600,7 +718,9 @@
       "prompt_en": "Create a 15-second animated text video using the exact quote 'Great things are done by a series of small things brought together.' Use generous whitespace, calm word reveals, and a longer final hold. No extra wording or invented attribution. Dark green type on white, with one subtle accent. 16:9.",
       "source": "gemini-web",
       "ref": "https://flowith.io/tools/ai-kinetic-typography-generator/",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p60.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p61",
@@ -611,7 +731,9 @@
       "prompt_en": "Create a 10-second brand outro using my uploaded logo. Introduce the logo gently, then show the exact tagline 'Made for what comes next.' Keep the logo proportions and colors, use a quiet background, and hold the final layout long enough to read. Add subtle background music. 16:9.",
       "source": "gemini-web",
       "ref": "https://flowith.io/tools/ai-logo-animation-generator/",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p61.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p62",
@@ -622,7 +744,9 @@
       "prompt_en": "A matte black watch rotates slowly on a stone plinth. SFX: soft mechanical tick, studio room tone.",
       "source": "gemini-web",
       "ref": "https://magiclight.ai/academy/veo-3-prompts/",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p62.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p63",
@@ -633,7 +757,9 @@
       "prompt_en": "Plain white running shoe with no logos on a slowly rotating turntable against a light gray seamless backdrop. The shoe turns one full circle over the clip. Two softboxes light it from the left and right, with a soft shadow under the sole. Crisp commercial studio look, camera locked off at eye level. Ambient noise: a quiet studio with a faint hum.",
       "source": "gemini-web",
       "ref": "https://toyboxai.io/prompts/veo-3-prompts/",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p63.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p64",
@@ -644,7 +770,9 @@
       "prompt_en": "Macro chocolate pours over a layered cake, glossy texture, warm bakery lighting, extreme detail, rich pouring sound and soft cutting sounds.",
       "source": "gemini-web",
       "ref": "https://www.buildfastwithai.com/blogs/100-best-veo-3-prompts-2026-copy-paste",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p64.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p65",
@@ -655,7 +783,9 @@
       "prompt_en": "A slow 12-second cinematic shot of a luxury candle being lit in a dim evening room. Camera moves from the match flame to the wax surface, soft shadows on linen curtains, final frame shows the candle jar and brand label clearly.",
       "source": "gemini-web",
       "ref": "https://productpromptkit.com/veo-prompt-examples",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p65.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p66",
@@ -666,7 +796,9 @@
       "prompt_en": "A 15-second cinematic vertical video of a hydration drink mix being poured into a clear glass. Start with powder falling in slow motion, cut to ice and water swirling, show the finished drink on a sunny kitchen counter, end with the product pouch beside the glass.",
       "source": "gemini-web",
       "ref": "https://productpromptkit.com/veo-prompt-examples",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "image": "images/p66.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p67",
@@ -677,7 +809,9 @@
       "prompt_en": "Create an optical illusion video... When paused on any frame, the subject must completely disappear, leaving only random colorful particles. Use Motion-Defined Form and Kinetic Camouflage. 1080x1080, 60fps, 8-second seamless loop.",
       "source": "threads",
       "ref": "https://www.threads.com/@anjas_maradita/post/DhISgn9iLBa",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p67.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p68",
@@ -688,7 +822,9 @@
       "prompt_en": "A green badge and '2-for-1 lattes' on cream. The badge pops in, then the text slides up. Deep green, bold rounded type. 4:5, 6 seconds, last 2 held.",
       "source": "instagram",
       "ref": "https://www.instagram.com/p/DhD8hV7j9fK/",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p68.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p69",
@@ -699,7 +835,9 @@
       "prompt_en": "the word Open types on, then the yellow bar grows left to right. ease-out for every entrance, ease-in for every exit.",
       "source": "instagram",
       "ref": "https://www.instagram.com/p/DhD8hV7j9fK/",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p69.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p70",
@@ -710,7 +848,9 @@
       "prompt_en": "Explain how AI agents replace a team of five — layered paper, halftone cut-out, hand-drawn arrows, slow parallax.",
       "source": "instagram",
       "ref": "https://www.instagram.com/reel/DhA2l8vkq2f/",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p70.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p71",
@@ -721,7 +861,9 @@
       "prompt_en": "A coffee cup at sunrise. (start and end frame matched for a seamless match-cut loop)",
       "source": "instagram",
       "ref": "https://www.instagram.com/reel/DhbqQ7vDk2D/",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p71.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p72",
@@ -732,7 +874,9 @@
       "prompt_en": "Make a Japanese garden + Noise Displacement, Procedural Modeling, Fractal Branching, Instancing, PBR Materials, Weathering, Ambient Occlusion, Water Refraction, Caustics, Subsurface Scattering, Wind Simulation, Volumetric Light, Global Illumination, Depth of Field, Color Grading",
       "source": "instagram",
       "ref": "https://www.instagram.com/reel/DhWBc0Jxbiy/",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p72.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p73",
@@ -743,7 +887,9 @@
       "prompt_en": "make a promo for Pulse sneakers (6-shot storyboard, 10-second night-time sneaker ad)",
       "source": "instagram",
       "ref": "https://www.instagram.com/reel/DhKorbnShHr/",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p73.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p74",
@@ -754,7 +900,9 @@
       "prompt_en": "The jellyfish pulse and drift, then settle back, static camera. Seamless Infinite Loop.",
       "source": "gemini-web",
       "ref": "https://kenerateai.com/seamless-loop-video-ai",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p74.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p75",
@@ -765,7 +913,9 @@
       "prompt_en": "Cinematic underwater shot inside a sunken cathedral, god rays piercing through broken stained-glass windows, slow drifting camera gliding between columns, suspended particles floating in the water, deep blue-green palette with golden light shafts, ethereal and serene, photorealistic.",
       "source": "gemini-web",
       "ref": "https://academy.techpresso.co/prompts/runway-prompts",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p75.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p76",
@@ -776,7 +926,9 @@
       "prompt_en": "Ripples spreading from single water drop in perfectly still pond, overhead macro shot, peaceful and meditative, natural perfection.",
       "source": "gemini-web",
       "ref": "https://www.veo3ai.io/blog/best-veo-3-prompts-guide-2026",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p76.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p77",
@@ -787,7 +939,9 @@
       "prompt_en": "A VFX shot of a glowing figure materializing from swirling golden particles: thousands of luminous specks rush together and assemble into a person, light trailing as the form solidifies. Dark atmospheric background, volumetric glow, sparks drifting. Fantasy blockbuster aesthetic, dramatic building pacing, the figure fully forms and the particles settle by the end.",
       "source": "gemini-web",
       "ref": "https://academy.techpresso.co/prompts/ai-video-prompts",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p77.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p78",
@@ -798,7 +952,9 @@
       "prompt_en": "A seamless morph transition VFX shot: a blooming red rose smoothly transforms into a flickering candle flame, then into a soaring bird, each shape flowing organically into the next. Continuous fluid motion, dark moody background, soft dramatic lighting tracing each form. Dreamlike surreal tone, smooth hypnotic pacing, no hard cuts, fully continuous transformation.",
       "source": "gemini-web",
       "ref": "https://academy.techpresso.co/prompts/ai-video-prompts",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p78.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p79",
@@ -809,7 +965,9 @@
       "prompt_en": "Cinematic morphing transition, rope and clay sculpture art style, textured fiber aesthetic preserved throughout.",
       "source": "gemini-web",
       "ref": "https://youmind.com/prompts/video/abstract-vfx-v",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p79.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p80",
@@ -820,7 +978,9 @@
       "prompt_en": "An aggressive FPV drone shot racing through a narrow forest gap, diving down a slope, then swooping up between tall pines into open sky. Fast continuous flowing motion, slight fisheye distortion, sharp detail, dappled sunlight flickering through the canopy. High-energy first-person drone aesthetic, fast immersive pacing, motion blur on the dive.",
       "source": "gemini-web",
       "ref": "https://academy.techpresso.co/prompts/ai-video-prompts",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p80.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p81",
@@ -831,7 +991,9 @@
       "prompt_en": "Epic cinematic shot of a misty mountain valley at dawn, camera slowly cranes up to reveal jagged peaks emerging through low fog, soft diffused light, cool blue tones with warm sun breaking through, birds in the distance, ultra-wide vista, IMAX-style grandeur, photorealistic.",
       "source": "gemini-web",
       "ref": "https://academy.techpresso.co/prompts/runway-prompts",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p81.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p82",
@@ -842,7 +1004,9 @@
       "prompt_en": "Slow-motion surf collides with dark basalt at the shoreline. SFX: water impact, receding gravel, gulls overhead. Low afternoon sun, camera fixed and unmoving.",
       "source": "gemini-web",
       "ref": "https://magiclight.ai/academy/veo-3-prompts/",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p82.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p83",
@@ -853,7 +1017,9 @@
       "prompt_en": "A short pixel-art animation presenting a first-person perspective of a character at the entrance of a dark forest path... Style: pixel art, retro gaming, fantasy, adventure, atmospheric. Camera: first-person perspective, fixed shot. Lighting: low light, flickering torch casting dynamic orange hues. Motion: continuous natural flickering of the torch flame and subtle shifts in the mist around the castle. Ending: loops back to its beginning.",
       "source": "gemini-web",
       "ref": "https://www.scribd.com/document/946339612/Veo-3-Image-Prompts",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p83.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p84",
@@ -864,7 +1030,9 @@
       "prompt_en": "Create a high-quality, cinematic 2D hand-drawn animated adventure inside a gigantic toy store on Christmas Eve. Rich warm colors, expressive characters, beautifully detailed backgrounds, fluid animation, dynamic camera movements, glowing Christmas lights, magical atmosphere and premium feature-film quality. 16:9, 4K.",
       "source": "gemini-web",
       "ref": "https://youmind.com/prompts/video/2d-animation",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p84.jpg",
+      "image_by": "gemini"
     },
     {
       "id": "p85",
@@ -875,7 +1043,9 @@
       "prompt_en": "Create a whimsical mixed-reality animation featuring a miniature hand-drawn 2D girl ... cooking inside a photorealistic giant kitchen. She struggles to push an enormous egg, climbs a giant frying pan, ... accidentally flies through the air on a giant pancake ...",
       "source": "gemini-web",
       "ref": "https://youmind.com/prompts/video/2d-animation",
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "image": "images/p85.jpg",
+      "image_by": "gemini"
     }
   ]
 }

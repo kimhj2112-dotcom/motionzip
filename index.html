@@ -46,6 +46,9 @@
   table{width:100%;border-collapse:collapse;font-size:13px}
   td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
   td.t{width:160px;font-weight:600}
+  td.i{width:176px;padding-right:0}
+  td.i img{width:168px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:#000;cursor:zoom-in}
+  td.i .noimg{width:168px;aspect-ratio:16/9;border-radius:8px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:11px}
   td.p{color:#c9cede;font-family:Consolas,monospace;font-size:12px;line-height:1.5}
   td.a{width:330px;text-align:right;white-space:nowrap}
   td.p .en{display:block;margin-top:4px;color:var(--dim);font-size:11px}
@@ -211,13 +214,14 @@ async function loadPrompts(){
   const showEn = $('#showEn').checked, weekAgo = new Date(Date.now()-7*864e5).toISOString().slice(0,10);
   $('#plist').innerHTML = cats.map(c=>`<h3 class="cat">${esc(c)}</h3><table>${
     PROMPTS.prompts.map((p,idx)=>[p,idx]).filter(([p])=>p.cat===c).map(([p,idx])=>`
-      <tr id="row-${esc(p.id||idx)}"><td class="t">${esc(p.title)}${p.added && p.added>=weekAgo ? '<span class="new">NEW</span>':''}<span class="rec">${rec[p.tool]||''}</span>${p.source?`<span class="rec">출처: ${esc(FROM[p.source]||p.source)}${p.ref?(/^https?:\/\//.test(p.ref)?` · <a href="${esc(p.ref)}" target="_blank" style="color:var(--dim)">원문</a>`:' · '+esc(p.ref)):''}</span>`:''}</td>
+      <tr id="row-${esc(p.id||idx)}"><td class="i">${p.image?`<img src="/${esc(p.image)}" loading="lazy" alt="${esc(p.title)} 대표 이미지" title="대표 이미지 (AI로 만든 예시 장면)" onclick="showImg(this.src)">`:'<div class="noimg">이미지 없음</div>'}</td><td class="t">${esc(p.title)}${p.added && p.added>=weekAgo ? '<span class="new">NEW</span>':''}<span class="rec">${rec[p.tool]||''}</span>${p.source?`<span class="rec">출처: ${esc(FROM[p.source]||p.source)}${p.ref?(/^https?:\/\//.test(p.ref)?` · <a href="${esc(p.ref)}" target="_blank" style="color:var(--dim)">원문</a>`:' · '+esc(p.ref)):''}</span>`:''}</td>
       <td class="p">${esc(p.prompt)}${showEn && p.prompt_en ? `<span class="en">${esc(p.prompt_en)}</span>`:''}</td>
       <td class="a"><button class="btn sm meta" onclick="gen(${idx},'meta')">Meta AI로 생성</button>
         <button class="btn sm gem" onclick="gen(${idx},'gemini')">Gemini로 생성</button>
         <button class="btn sm" onclick="copyLink(${idx})" title="이 프롬프트로 바로 가는 주소 복사 (숏폼 설명 · 댓글 등에 붙여넣기)">🔗 링크 복사</button></td></tr>`).join('')
   }</table>`).join('');
 }
+function showImg(src){ const m=document.createElement('div'); m.className='modal on'; m.innerHTML=`<img src="${src}" style="max-width:92vw;max-height:88vh;border-radius:12px">`; m.onclick=()=>m.remove(); document.body.appendChild(m); }
 /* 프롬프트 공유 링크: <지금 연 주소>/p/<id> → 서버가 /#p=<id> 로 보내서 그 줄을 펼쳐 보여 줌 */
 function promptLink(idx){ const p = PROMPTS.prompts[idx]; return location.origin + '/p/' + encodeURIComponent(p.id || idx); }
 async function copyLink(idx){
