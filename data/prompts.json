@@ -667,6 +667,215 @@
       "source": "gemini-web",
       "ref": "https://productpromptkit.com/veo-prompt-examples",
       "added": "2026-12-26"
+    },
+    {
+      "id": "p67",
+      "cat": "파티클·이펙트",
+      "title": "입자 착시 루프",
+      "tool": "both",
+      "prompt": "정지 화면에서는 무작위 색 입자만 보이고, 움직일 때만 입자들이 함께 흘러 고양이 실루엣이 드러나는 착시 영상. 배경 입자는 고정, 형체 안쪽 입자만 한 방향으로 이동, 1:1, 8초 끊김 없는 루프, 글자 없음",
+      "prompt_en": "Create an optical illusion video... When paused on any frame, the subject must completely disappear, leaving only random colorful particles. Use Motion-Defined Form and Kinetic Camouflage. 1080x1080, 60fps, 8-second seamless loop.",
+      "source": "threads",
+      "ref": "https://www.threads.com/@anjas_maradita/post/DhISgn9iLBa",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p68",
+      "cat": "타이포그래피",
+      "title": "배지 팝 프로모",
+      "tool": "meta",
+      "prompt": "크림색 배경에 초록 원형 배지가 톡 튀어나오고, 이어서 '2-for-1 lattes' 글자가 아래에서 미끄러져 올라오는 프로모 모션그래픽. 진한 초록, 굵고 둥근 글꼴, 등장은 ease-out, 4:5, 6초, 마지막 2초는 정지",
+      "prompt_en": "A green badge and '2-for-1 lattes' on cream. The badge pops in, then the text slides up. Deep green, bold rounded type. 4:5, 6 seconds, last 2 held.",
+      "source": "instagram",
+      "ref": "https://www.instagram.com/p/DhD8hV7j9fK/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p69",
+      "cat": "타이포그래피",
+      "title": "타이핑 + 노란 바",
+      "tool": "meta",
+      "prompt": "흰 배경에 'Open'이라는 단어가 한 글자씩 타이핑되고, 그 아래 노란 막대가 왼쪽에서 오른쪽으로 쭉 자라나는 미니멀 타이포 모션그래픽. 검은 굵은 산세리프, 등장 ease-out · 퇴장 ease-in, 5초",
+      "prompt_en": "the word Open types on, then the yellow bar grows left to right. ease-out for every entrance, ease-in for every exit.",
+      "source": "instagram",
+      "ref": "https://www.instagram.com/p/DhD8hV7j9fK/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p70",
+      "cat": "인포그래픽",
+      "title": "종이 콜라주 설명 영상",
+      "tool": "both",
+      "prompt": "겹겹이 쌓인 종이 콜라주 스타일의 설명 영상: 하프톤 인쇄 질감의 오려 낸 도형과 아이콘, 손으로 그린 화살표가 나타나 흐름을 가리키고, 레이어마다 다른 속도로 천천히 패럴랙스 이동. 베이지·빨강·검정 톤, 16:9, 글자 없음",
+      "prompt_en": "Explain how AI agents replace a team of five — layered paper, halftone cut-out, hand-drawn arrows, slow parallax.",
+      "source": "instagram",
+      "ref": "https://www.instagram.com/reel/DhA2l8vkq2f/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p71",
+      "cat": "배경 루프",
+      "title": "일출 커피컵 매치컷 루프",
+      "tool": "gemini",
+      "prompt": "해 뜨는 창가 탁자 위 커피잔, 김이 피어오르고 햇빛이 천천히 번지다가 첫 프레임과 똑같은 구도로 돌아와 끊김 없이 반복되는 루프 영상. 고정 카메라, 따뜻한 주황빛, 글자 없음",
+      "prompt_en": "A coffee cup at sunrise. (start and end frame matched for a seamless match-cut loop)",
+      "source": "instagram",
+      "ref": "https://www.instagram.com/reel/DhbqQ7vDk2D/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p72",
+      "cat": "3D 오브젝트",
+      "title": "절차적 일본 정원",
+      "tool": "gemini",
+      "prompt": "일본 정원 3D 장면: 프랙탈로 뻗은 단풍나무 가지, 이끼 낀 돌의 풍화 질감, 연못 물의 굴절과 커스틱 빛 무늬, 바람에 흔들리는 잎, 볼류메트릭 햇살과 얕은 피사계 심도, 천천히 미끄러지는 카메라, 시네마틱 색보정, 글자 없음",
+      "prompt_en": "Make a Japanese garden + Noise Displacement, Procedural Modeling, Fractal Branching, Instancing, PBR Materials, Weathering, Ambient Occlusion, Water Refraction, Caustics, Subsurface Scattering, Wind Simulation, Volumetric Light, Global Illumination, Depth of Field, Color Grading",
+      "source": "instagram",
+      "ref": "https://www.instagram.com/reel/DhWBc0Jxbiy/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p73",
+      "cat": "B-roll",
+      "title": "야간 스니커즈 광고",
+      "tool": "gemini",
+      "prompt": "비에 젖은 밤거리, 네온 불빛이 반사되는 아스팔트 위에 로고 없는 운동화 한 켤레. 물웅덩이를 밟는 클로즈업, 밑창 디테일, 빠른 컷 6개로 이어지는 10초 야간 운동화 광고, 시네마틱, 글자 없음",
+      "prompt_en": "make a promo for Pulse sneakers (6-shot storyboard, 10-second night-time sneaker ad)",
+      "source": "instagram",
+      "ref": "https://www.instagram.com/reel/DhKorbnShHr/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p74",
+      "cat": "배경 루프",
+      "title": "해파리 펄스 루프",
+      "tool": "gemini",
+      "prompt": "짙은 푸른 물속에서 반투명하게 빛나는 해파리들이 맥박치듯 오므렸다 펴며 떠다니다 제자리로 돌아오는 끊김 없는 루프. 고정 카메라, 글자 없음",
+      "prompt_en": "The jellyfish pulse and drift, then settle back, static camera. Seamless Infinite Loop.",
+      "source": "gemini-web",
+      "ref": "https://kenerateai.com/seamless-loop-video-ai",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p75",
+      "cat": "자연·우주",
+      "title": "수중 성당 빛줄기",
+      "tool": "gemini",
+      "prompt": "물에 잠긴 성당 안의 시네마틱 수중 장면. 깨진 스테인드글라스 창으로 빛줄기가 내리꽂히고, 카메라가 기둥 사이를 천천히 미끄러지며, 물속에 부유물이 떠 있음. 짙은 청록에 황금빛 광선, 고요하고 신비로운 분위기, 실사, 글자 없음",
+      "prompt_en": "Cinematic underwater shot inside a sunken cathedral, god rays piercing through broken stained-glass windows, slow drifting camera gliding between columns, suspended particles floating in the water, deep blue-green palette with golden light shafts, ethereal and serene, photorealistic.",
+      "source": "gemini-web",
+      "ref": "https://academy.techpresso.co/prompts/runway-prompts",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p76",
+      "cat": "배경 루프",
+      "title": "고요한 연못 파문",
+      "tool": "gemini",
+      "prompt": "완전히 잔잔한 연못에 물방울 하나가 떨어져 동심원 파문이 퍼져 나가는 장면을 위에서 내려다본 매크로 샷. 평화롭고 명상적인 분위기, 글자 없음",
+      "prompt_en": "Ripples spreading from single water drop in perfectly still pond, overhead macro shot, peaceful and meditative, natural perfection.",
+      "source": "gemini-web",
+      "ref": "https://www.veo3ai.io/blog/best-veo-3-prompts-guide-2026",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p77",
+      "cat": "파티클·이펙트",
+      "title": "황금 입자 형체 출현",
+      "tool": "both",
+      "prompt": "소용돌이치는 수천 개의 황금빛 입자가 한데 몰려들어 빛나는 실루엣 형체로 조립되는 VFX 장면. 빛의 꼬리, 어두운 배경, 볼류메트릭 글로우, 흩날리는 불티, 마지막에 형체가 완성되고 입자가 가라앉음, 글자 없음",
+      "prompt_en": "A VFX shot of a glowing figure materializing from swirling golden particles: thousands of luminous specks rush together and assemble into a person, light trailing as the form solidifies. Dark atmospheric background, volumetric glow, sparks drifting. Fantasy blockbuster aesthetic, dramatic building pacing, the figure fully forms and the particles settle by the end.",
+      "source": "gemini-web",
+      "ref": "https://academy.techpresso.co/prompts/ai-video-prompts",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p78",
+      "cat": "전환(트랜지션)",
+      "title": "장미→불꽃→새 모프",
+      "tool": "both",
+      "prompt": "활짝 핀 붉은 장미가 일렁이는 촛불로, 다시 날아오르는 새로 자연스럽게 변하는 끊김 없는 모프 전환. 어두운 배경, 형태를 따라가는 은은한 조명, 몽환적이고 최면 같은 속도, 컷 없음, 글자 없음",
+      "prompt_en": "A seamless morph transition VFX shot: a blooming red rose smoothly transforms into a flickering candle flame, then into a soaring bird, each shape flowing organically into the next. Continuous fluid motion, dark moody background, soft dramatic lighting tracing each form. Dreamlike surreal tone, smooth hypnotic pacing, no hard cuts, fully continuous transformation.",
+      "source": "gemini-web",
+      "ref": "https://academy.techpresso.co/prompts/ai-video-prompts",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p79",
+      "cat": "전환(트랜지션)",
+      "title": "밧줄·점토 모핑 전환",
+      "tool": "both",
+      "prompt": "밧줄과 점토로 만든 조형물 스타일의 시네마틱 모핑 전환. 꼬인 섬유와 손자국 난 점토 질감이 끝까지 유지된 채 한 형태가 다른 형태로 부드럽게 바뀜, 따뜻한 스튜디오 조명, 글자 없음",
+      "prompt_en": "Cinematic morphing transition, rope and clay sculpture art style, textured fiber aesthetic preserved throughout.",
+      "source": "gemini-web",
+      "ref": "https://youmind.com/prompts/video/abstract-vfx-v",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p80",
+      "cat": "전환(트랜지션)",
+      "title": "FPV 드론 숲 관통",
+      "tool": "gemini",
+      "prompt": "좁은 숲 틈을 질주하고 비탈을 따라 내리꽂혔다가 키 큰 소나무 사이로 솟구쳐 하늘로 빠져나가는 FPV 드론 샷. 빠르고 끊김 없는 움직임, 살짝 어안 왜곡, 나뭇잎 사이로 반짝이는 햇살, 하강 구간 모션 블러, 글자 없음",
+      "prompt_en": "An aggressive FPV drone shot racing through a narrow forest gap, diving down a slope, then swooping up between tall pines into open sky. Fast continuous flowing motion, slight fisheye distortion, sharp detail, dappled sunlight flickering through the canopy. High-energy first-person drone aesthetic, fast immersive pacing, motion blur on the dive.",
+      "source": "gemini-web",
+      "ref": "https://academy.techpresso.co/prompts/ai-video-prompts",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p81",
+      "cat": "자연·우주",
+      "title": "안개 산 새벽 리빌",
+      "tool": "gemini",
+      "prompt": "새벽의 안개 낀 산골짜기, 카메라가 천천히 위로 올라가며 낮은 안개를 뚫고 솟은 뾰족한 봉우리들을 드러냄. 부드럽게 퍼진 빛, 차가운 푸른색에 따뜻한 햇살, 멀리 나는 새, 초광각 웅장한 풍경, 실사, 글자 없음",
+      "prompt_en": "Epic cinematic shot of a misty mountain valley at dawn, camera slowly cranes up to reveal jagged peaks emerging through low fog, soft diffused light, cool blue tones with warm sun breaking through, birds in the distance, ultra-wide vista, IMAX-style grandeur, photorealistic.",
+      "source": "gemini-web",
+      "ref": "https://academy.techpresso.co/prompts/runway-prompts",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p82",
+      "cat": "자연·우주",
+      "title": "현무암 파도 슬로모션",
+      "tool": "gemini",
+      "prompt": "검은 현무암 해안에 파도가 슬로모션으로 부딪혀 부서지는 장면. 효과음: 물 부딪히는 소리, 빠져나가는 자갈 소리, 머리 위 갈매기. 낮게 깔린 오후 햇살, 고정 카메라, 글자 없음",
+      "prompt_en": "Slow-motion surf collides with dark basalt at the shoreline. SFX: water impact, receding gravel, gulls overhead. Low afternoon sun, camera fixed and unmoving.",
+      "source": "gemini-web",
+      "ref": "https://magiclight.ai/academy/veo-3-prompts/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p83",
+      "cat": "배경 루프",
+      "title": "픽셀아트 숲길 루프",
+      "tool": "both",
+      "prompt": "어두운 숲길 입구에서 횃불과 검을 든 1인칭 시점의 픽셀아트 애니메이션. 길 아래 계곡에 작은 마을, 그 너머 안개에 싸인 거대한 검은 성. 레트로 게임 판타지, 고정 샷, 횃불의 주황빛이 일렁이고 성 주변 안개가 살짝 움직이며 처음으로 돌아가는 루프, 글자 없음",
+      "prompt_en": "A short pixel-art animation presenting a first-person perspective of a character at the entrance of a dark forest path... Style: pixel art, retro gaming, fantasy, adventure, atmospheric. Camera: first-person perspective, fixed shot. Lighting: low light, flickering torch casting dynamic orange hues. Motion: continuous natural flickering of the torch flame and subtle shifts in the mist around the castle. Ending: loops back to its beginning.",
+      "source": "gemini-web",
+      "ref": "https://www.scribd.com/document/946339612/Veo-3-Image-Prompts",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p84",
+      "cat": "2D 애니메이션",
+      "title": "2D 장난감 가게 모험",
+      "tool": "both",
+      "prompt": "크리스마스이브 거대한 장난감 가게 안을 누비는 손그림 2D 애니메이션 모험. 빨간 패딩에 초록 털모자를 쓴 꼬마 배달부가 장난감 선반 사이를 달림, 따뜻한 색감, 반짝이는 크리스마스 조명, 부드러운 작화와 역동적인 카메라, 16:9, 글자 없음",
+      "prompt_en": "Create a high-quality, cinematic 2D hand-drawn animated adventure inside a gigantic toy store on Christmas Eve. Rich warm colors, expressive characters, beautifully detailed backgrounds, fluid animation, dynamic camera movements, glowing Christmas lights, magical atmosphere and premium feature-film quality. 16:9, 4K.",
+      "source": "gemini-web",
+      "ref": "https://youmind.com/prompts/video/2d-animation",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "p85",
+      "cat": "2D 애니메이션",
+      "title": "거대 주방 꼬마 요리사",
+      "tool": "both",
+      "prompt": "실사로 찍은 거대한 주방 안에서 분홍 요리사 모자를 쓴 손그림 2D 꼬마 요리사가 커다란 달걀을 밀고, 프라이팬에 기어오르고, 팬케이크를 타고 날아가는 실사·2D 혼합 애니메이션. 아기자기하고 유쾌한 분위기, 글자 없음",
+      "prompt_en": "Create a whimsical mixed-reality animation featuring a miniature hand-drawn 2D girl ... cooking inside a photorealistic giant kitchen. She struggles to push an enormous egg, climbs a giant frying pan, ... accidentally flies through the air on a giant pancake ...",
+      "source": "gemini-web",
+      "ref": "https://youmind.com/prompts/video/2d-animation",
+      "added": "2026-12-27"
     }
   ]
 }
