@@ -1,5 +1,7 @@
 # 컴퓨터마다 따로 생기는 것 — GitHub에 올리지 않는다
-videos/
+videos/*
+# 예외: 두 PC가 같이 쓰는 영상 (Blender 렌더)
+!videos/캐릭터_걷기_사이클.mp4
 data/library.json
 data/schedule_log.json
 data/today.json
