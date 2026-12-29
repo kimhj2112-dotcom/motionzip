@@ -52,6 +52,11 @@
   td.p{color:#c9cede;font-family:Consolas,monospace;font-size:12px;line-height:1.5}
   td.a{width:330px;text-align:right;white-space:nowrap}
   td.p .en{display:block;margin-top:4px;color:var(--dim);font-size:11px}
+  td.p{position:relative;padding-right:40px}
+  .cp{position:absolute;top:8px;right:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line);border-radius:7px;color:var(--dim);cursor:pointer;padding:0;opacity:.75;transition:.15s}
+  .cp:hover{opacity:1;color:var(--txt);border-color:var(--dim)}
+  .cp.done{color:var(--ok);border-color:var(--ok);opacity:1}
+  .cp svg{width:15px;height:15px}
   .new{background:var(--ok);color:#000;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:6px;vertical-align:middle}
   #upd{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   #upd .st{flex:1;font-size:13px;color:var(--dim);min-width:240px;line-height:1.6}
@@ -215,11 +220,28 @@ async function loadPrompts(){
   $('#plist').innerHTML = cats.map(c=>`<h3 class="cat">${esc(c)}</h3><table>${
     PROMPTS.prompts.map((p,idx)=>[p,idx]).filter(([p])=>p.cat===c).map(([p,idx])=>`
       <tr id="row-${esc(p.id||idx)}"><td class="i">${p.image?`<img src="/${esc(p.image)}" loading="lazy" alt="${esc(p.title)} 대표 이미지" title="대표 이미지 (AI로 만든 예시 장면)" onclick="showImg(this.src)">`:'<div class="noimg">이미지 없음</div>'}</td><td class="t">${esc(p.title)}${p.added && p.added>=weekAgo ? '<span class="new">NEW</span>':''}<span class="rec">${rec[p.tool]||''}</span>${p.source?`<span class="rec">출처: ${esc(FROM[p.source]||p.source)}${p.ref?(/^https?:\/\//.test(p.ref)?` · <a href="${esc(p.ref)}" target="_blank" style="color:var(--dim)">원문</a>`:' · '+esc(p.ref)):''}</span>`:''}</td>
-      <td class="p">${esc(p.prompt)}${showEn && p.prompt_en ? `<span class="en">${esc(p.prompt_en)}</span>`:''}</td>
+      <td class="p"><button class="cp" onclick="copyPrompt(${idx},this)" title="프롬프트 복사" aria-label="프롬프트 복사">${ICON_COPY}</button>${esc(p.prompt)}${showEn && p.prompt_en ? `<span class="en">${esc(p.prompt_en)}</span>`:''}</td>
       <td class="a"><button class="btn sm meta" onclick="gen(${idx},'meta')">Meta AI로 생성</button>
         <button class="btn sm gem" onclick="gen(${idx},'gemini')">Gemini로 생성</button>
         <button class="btn sm" onclick="copyLink(${idx})" title="이 프롬프트로 바로 가는 주소 복사 (숏폼 설명 · 댓글 등에 붙여넣기)">🔗 링크 복사</button></td></tr>`).join('')
   }</table>`).join('');
+}
+/* 프롬프트 복사 아이콘: 프롬프트 글만 복사 (영어 원문 보기가 켜져 있으면 영어 원문도 아래에 함께) */
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  /* http 주소(폰 등)에서는 clipboard API가 막혀 있어 옛 방식으로 */
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+  document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok;
+}
+async function copyPrompt(idx, btn){
+  const p = PROMPTS.prompts[idx];
+  const text = $('#showEn').checked && p.prompt_en ? p.prompt + '\n\n' + p.prompt_en : p.prompt;
+  if(!await copyText(text)) return prompt('복사해서 사용하세요', text);
+  toast('📋 프롬프트 복사됨: ' + p.title);
+  btn.innerHTML = ICON_OK; btn.classList.add('done');
+  clearTimeout(btn._h); btn._h = setTimeout(()=>{ btn.innerHTML = ICON_COPY; btn.classList.remove('done'); }, 1500);
 }
 function showImg(src){ const m=document.createElement('div'); m.className='modal on'; m.innerHTML=`<img src="${src}" style="max-width:92vw;max-height:88vh;border-radius:12px">`; m.onclick=()=>m.remove(); document.body.appendChild(m); }
 /* 프롬프트 공유 링크: <지금 연 주소>/p/<id> → 서버가 /#p=<id> 로 보내서 그 줄을 펼쳐 보여 줌 */
