@@ -63,6 +63,20 @@
   #upd .st b{color:var(--txt)}
   tr.hl td{background:#2a1f45;transition:background .3s}
   .rec{font-size:11px;color:var(--dim);display:block;margin-top:4px;font-weight:400}
+  #pickbar{display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px;background:#14532d;font-size:14px;line-height:1.5}
+  .picking #pickbar{display:flex}
+  .btn.pick{display:none;background:var(--ok);border-color:var(--ok);color:#04130a;font-weight:700}
+  .picking .btn.pick{display:inline-block}
+  .picking .info .btn.pick,.picking td.a .btn.pick{display:block;width:100%;margin:0 0 8px}
+  .picking .sites,.picking #upd,.picking #today{display:none!important}
+  @media(max-width:760px){
+    .picking #tab-prompts table,.picking #tab-prompts tbody,.picking #tab-prompts tr,.picking #tab-prompts td{display:block;width:auto;border:0}
+    .picking #tab-prompts tr{border-bottom:1px solid var(--line);padding:10px 0}
+    .picking td.i img,.picking td.i .noimg{width:100%}
+    .picking td.a{white-space:normal;text-align:left}
+    .picking header{flex-wrap:wrap}.picking nav{flex-wrap:wrap}
+  }
+  .picking .info .btn.pick{margin:10px 0 0}
   /* modal */
   .modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:20;padding:30px}
   .modal.on{display:flex}
@@ -90,6 +104,7 @@
   <button class="btn sm" onclick="reveal()">저장 폴더 열기</button>
 </header>
 
+<div id="pickbar"></div>
 <main>
   <!-- 라이브러리 -->
   <section class="tab on" id="tab-lib">
@@ -180,6 +195,7 @@ function renderLib(){
       </div>
       <div class="info"><div class="t" title="${esc(i.title)}">${esc(i.title)}</div>
         <div class="m">${i.file?'<span class="tag-local">● 다운로드됨</span>':'<span class="tag-link">● 링크</span>'}<span>${esc(i.added)}</span></div>
+        ${i.missing?'':`<button class="btn sm pick" onclick="event.stopPropagation();pick('/#v=${encodeURIComponent(i.id)}')">✅ 이걸로 선택</button>`}
       </div>
     </div>`).join('');
 }
@@ -221,7 +237,7 @@ async function loadPrompts(){
     PROMPTS.prompts.map((p,idx)=>[p,idx]).filter(([p])=>p.cat===c).map(([p,idx])=>`
       <tr id="row-${esc(p.id||idx)}"><td class="i">${p.image?`<img src="/${esc(p.image)}" loading="lazy" alt="${esc(p.title)} 대표 이미지" title="대표 이미지 (AI로 만든 예시 장면)" onclick="showImg(this.src)">`:'<div class="noimg">이미지 없음</div>'}</td><td class="t">${esc(p.title)}${p.added && p.added>=weekAgo ? '<span class="new">NEW</span>':''}<span class="rec">${rec[p.tool]||''}</span>${p.source?`<span class="rec">출처: ${esc(FROM[p.source]||p.source)}${p.ref?(/^https?:\/\//.test(p.ref)?` · <a href="${esc(p.ref)}" target="_blank" style="color:var(--dim)">원문</a>`:' · '+esc(p.ref)):''}</span>`:''}</td>
       <td class="p"><button class="cp" onclick="copyPrompt(${idx},this)" title="프롬프트 복사" aria-label="프롬프트 복사">${ICON_COPY}</button>${esc(p.prompt)}${showEn && p.prompt_en ? `<span class="en">${esc(p.prompt_en)}</span>`:''}</td>
-      <td class="a"><button class="btn sm meta" onclick="gen(${idx},'meta')">Meta AI로 생성</button>
+      <td class="a"><button class="btn sm pick" onclick="pick('/p/${encodeURIComponent(p.id||idx)}')">✅ 이걸로 선택</button><button class="btn sm meta" onclick="gen(${idx},'meta')">Meta AI로 생성</button>
         <button class="btn sm gem" onclick="gen(${idx},'gemini')">Gemini로 생성</button>
         <button class="btn sm" onclick="copyLink(${idx})" title="이 프롬프트로 바로 가는 주소 복사 (숏폼 설명 · 댓글 등에 붙여넣기)">🔗 링크 복사</button></td></tr>`).join('')
   }</table>`).join('');
@@ -257,7 +273,34 @@ function openPromptFromHash(){
   document.querySelectorAll('tr.hl').forEach(x=>x.classList.remove('hl'));
   row.classList.add('hl'); row.scrollIntoView({behavior:'smooth', block:'center'});
 }
-window.addEventListener('hashchange', openPromptFromHash);
+/* 내 영상 공유 링크: /#v=<id> → 그 영상을 연다 */
+function openVideoFromHash(){ const m = location.hash.match(/^#v=([\w-]+)/); if(m) openItem(m[1]); }
+window.addEventListener('hashchange', ()=>{ openPromptFromHash(); openVideoFromHash(); });
+
+/* ---------- 선택 모드 (makelong의 '모션그래픽 → MotionZip에서 고르기') ----------
+   /?pick=makelong&back=<돌아갈 주소> 로 열린다. 고르면 연 창에 링크를 보내고, 그 창이 답하면 이 창을 닫는다.
+   답이 없으면 돌아갈 주소 뒤에 #mz=<링크> 를 붙여 이동한다. */
+const PICK = (()=>{
+  const q = new URLSearchParams(location.search); if(q.get('pick') !== 'makelong') return null;
+  try {
+    const u = new URL(q.get('back')), local = ['localhost','127.0.0.1'];
+    const same = u.hostname === location.hostname || (local.includes(u.hostname) && local.includes(location.hostname));
+    return /^https?:$/.test(u.protocol) && same ? u : null;  // 같은 PC의 사이트로만 돌려보낸다
+  } catch { return null; }
+})();
+if(PICK){
+  document.body.classList.add('picking');
+  $('#pickbar').innerHTML = '<span style="flex:1;min-width:240px"><b>makelong 롱폼에 쓸 모션그래픽을 고르는 중</b><br>마음에 드는 항목의 「이걸로 선택」을 누르면 makelong으로 돌아가요.</span><button class="btn sm" onclick="leavePick()">고르지 않고 돌아가기</button>';
+  document.querySelector('nav button[data-tab="prompts"]').click();
+}
+function leavePick(){ if(window.opener) window.close(); setTimeout(()=>{ location.href = PICK.href; }, 300); }
+function pick(path){
+  const url = location.origin + path, home = PICK.origin + PICK.pathname;
+  const back = setTimeout(()=>{ location.href = home + '#mz=' + encodeURIComponent(url); }, 1200);
+  if(!window.opener) return;
+  window.addEventListener('message', e=>{ if(e.origin === PICK.origin && e.data?.type === 'motionzip-ok'){ clearTimeout(back); toast('✅ makelong에 넣었어요. 이 창은 닫아도 돼요'); window.close(); } });
+  window.opener.postMessage({type:'motionzip-pick', url}, PICK.origin);
+}
 async function gen(idx, site){
   const p = PROMPTS.prompts[idx], s = PROMPTS.sites.find(x=>x.id===site);
   const text = site==='gemini' ? '동영상 만들어 줘: '+p.prompt : p.prompt;
@@ -338,7 +381,7 @@ function markDone(date, i, on){
   on ? s.add(i) : s.delete(i); all[date] = [...s]; localStorage.setItem('todayDone', JSON.stringify(all)); loadToday();
 }
 
-loadLib(); loadPrompts().then(()=>{ loadToday(); openPromptFromHash(); pollUpdate(); });
+loadLib().then(openVideoFromHash); loadPrompts().then(()=>{ loadToday(); openPromptFromHash(); pollUpdate(); });
 </script>
 </body>
 </html>
